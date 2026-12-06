@@ -52,6 +52,11 @@ git push
 ## Author
 
 **GitHub:** Adecol-SOL
+## System Architecture
+
+![AdeCole Digital Lead Measurement Architecture](./04-lead-measurement-architecture.png)
+
+The diagram illustrates the complete lead journey from website form submission through backend processing, PostgreSQL persistence, Google Tag Manager, and GA4 conversion measurement.
 ## Technical Documentation
 
 - [PostgreSQL Database Schema](./01-database-schema-README.md) — database structure, data integrity, and duplicate-submission protection.
