@@ -52,3 +52,6 @@ git push
 ## Author
 
 **GitHub:** Adecol-SOL
+## Technical Documentation
+
+- [PostgreSQL Database Schema](./01-database-schema-README.md) — database structure, data integrity, and duplicate-submission protection.
