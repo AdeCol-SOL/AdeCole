@@ -55,3 +55,4 @@ git push
 ## Technical Documentation
 
 - [PostgreSQL Database Schema](./01-database-schema-README.md) — database structure, data integrity, and duplicate-submission protection.
+- [PostgreSQL Backend Architecture](./02-postgresql-backend-README.md) — API implementation, request validation, database operations, and duplicate-submission handling.
