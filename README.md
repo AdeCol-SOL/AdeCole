@@ -56,3 +56,4 @@ git push
 
 - [PostgreSQL Database Schema](./01-database-schema-README.md) — database structure, data integrity, and duplicate-submission protection.
 - [PostgreSQL Backend Architecture](./02-postgresql-backend-README.md) — API implementation, request validation, database operations, and duplicate-submission handling.
+- [End-to-End Lead Measurement Workflow](./03-end-to-end-measurement-README.md) — website form, API, PostgreSQL, GTM, and GA4 conversion validation.
