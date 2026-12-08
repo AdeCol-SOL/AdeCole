@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>End-to-End Lead Measurement & Conversion Tracking | AdeCole Digital</title>
+
+  <meta name="description" content="A local proof-of-concept demonstrating website lead capture, Express API validation, PostgreSQL storage, duplicate protection, Google Tag Manager and GA4 conversion measurement.">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .lead-case-study {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      line-height: 1.8;
+    }
+
+    .lead-case-study section {
+      padding: 45px 0;
+    }
+
+    .lead-case-study h2 {
+      margin-bottom: 18px;
+    }
+
+    .lead-case-study .lead-hero {
+      padding: 75px 24px 55px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .lead-case-study .lead-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      margin: 15px 0 20px;
+    }
+
+    .lead-case-study .lead-hero p {
+      margin-bottom: 18px;
+    }
+
+    .lead-case-study .architecture-image {
+      width: 100%;
+      display: block;
+      margin: 25px auto;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .lead-case-study .lead-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+    .lead-case-study .lead-card {
+      padding: 24px;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+    }
+
+    .lead-case-study .lead-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .lead-case-study .lead-card p {
+      margin-bottom: 0;
+    }
+
+    .lead-case-study .lead-status {
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .lead-case-study .lead-documents a {
+      display: block;
+      padding: 15px 18px;
+      margin: 12px 0;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      color: #1d4ed8;
+      overflow-wrap: anywhere;
+    }
+
+    .lead-case-study .lead-documents a:hover {
+      background: #f8fafc;
+    }
+
+    .lead-case-study pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    .lead-case-study li {
+      margin-bottom: 8px;
+    }
+
+    .lead-case-study .lead-note {
+      padding: 20px;
+      background: #f8fafc;
+      border-left: 4px solid #64748b;
+      margin-top: 20px;
+    }
+    .lead-case-study .lead-subheading {
+    margin-top: 28px;
+    margin-bottom: 12px;
+}
+.lead-case-study .lead-documents a {
+    text-decoration: none;
+}
+
+.lead-case-study .lead-documents a strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.lead-case-study .lead-documents a span {
+    display: block;
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+.lead-case-study .lead-api-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+    @media (max-width: 900px) {
+    .lead-case-study .lead-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        .lead-case-study .lead-api-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+    }
+}
+
+    @media (max-width: 600px) {
+        .lead-case-study .lead-grid {
+    grid-template-columns: 1fr;
+}
+.lead-case-study .lead-api-grid {
+    grid-template-columns: 1fr;
+}
+      .lead-case-study {
+        padding: 0 18px;
+      }
+
+      .lead-case-study .lead-hero {
+        padding: 50px 18px 35px;
+      }
+
+      .lead-case-study section {
+        padding: 30px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <nav class="navbar">
+
+    <a href="index.html" class="logo">AdeCole Digital</a>
+
+    <div class="nav-links">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="index.html#projects">Case Studies</a>
+      <a href="index.html#insights">Insights</a>
+      <a href="index.html#about">About</a>
+    </div>
+
+    <a href="index.html#assessment-lead" class="nav-cta">
+      Request a Consultation
+    </a>
+
+  </nav>
+</header>
+
+<main class="lead-case-study">
+
+ <!-- Case Study Hero -->
+<section class="case-study-hero lead-hero" id="overview">
+
+  <div class="hero-content">
+
+    <p class="eyebrow">
+      CONVERSION TRACKING & MARKETING ANALYTICS
+    </p>
+
+    <h1>
+      Building an End-to-End Lead Measurement System
+    </h1>
+
+    <p class="hero-text">
+      A technical proof of concept connecting website form submissions
+      to backend validation, PostgreSQL storage, Google Tag Manager
+      and GA4 conversion measurement.
+    </p>
+
+    <p>
+      <strong>
+        Node.js · Express · PostgreSQL · JavaScript · GTM · GA4 ·
+        Browser Network Inspection
+      </strong>
+    </p>
+
+    <p class="lead-note">
+      <strong>Project classification:</strong>
+      Independently developed local proof of concept.
+      This was not a paid client implementation or production deployment.
+    </p>
+
+  </div>
+
+</section>
+
+  <!-- Measurement Challenge -->
+<section class="problem" id="challenge">
+
+  <div class="section-container">
+
+    <p class="eyebrow">THE MEASUREMENT CHALLENGE</p>
+
+    <h2>
+      A form submission should be more than a button click.
+    </h2>
+
+    <p>
+      A website can record form interactions without reliably
+      establishing whether a lead was actually accepted and stored.
+      Measuring a click or form submission attempt alone can produce
+      misleading conversion data.
+    </p>
+
+    <p>
+      The objective of this lab was to build and test a more reliable
+      measurement flow: validate the submission, store the record,
+      protect against duplicates, and only then emit a conversion event.
+    </p>
+
+  </div>
+
+  </section>
+
+  <!-- System Architecture -->
+<section class="methodology" id="architecture">
+
+  <div class="section-container">
+
+    <p class="eyebrow">SYSTEM ARCHITECTURE</p>
+
+    <h2>
+      Connecting lead capture, backend processing and analytics.
+    </h2>
+
+    <p>
+      The implementation follows six connected stages, from the
+      website form through backend processing and database storage
+      to Google Tag Manager and GA4.
+    </p>
+
+    <img
+      src="04-lead-measurement-architecture.png"
+      alt="Lead measurement architecture showing website form, Express API, PostgreSQL, Google Tag Manager, GA4 and measurement insights"
+      class="architecture-image"
+      loading="lazy"
+    >
+
+    <div class="lead-grid">
+
+      <article class="lead-card">
+        <h3>01. Website form</h3>
+        <p>
+          Collects the user's form details and generates a unique
+          submission identifier.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>02. Express API</h3>
+        <p>
+          Receives the submission, validates required fields and
+          checks the submission identifier.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>03. PostgreSQL</h3>
+        <p>
+          Stores accepted lead records and enforces uniqueness
+          for submission identifiers.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>04. GTM</h3>
+        <p>
+          Listens for the custom lead success event and activates
+          the GA4 event tag.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>05. GA4</h3>
+        <p>
+          Receives the generate_lead event with form and lead
+          identification parameters.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>06. Measurement insights</h3>
+        <p>
+          Provides a foundation for analysing validated lead
+          submissions rather than form interactions alone.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+
+  </section>
+
+ <!-- Backend Implementation -->
+<section class="services" id="backend">
+
+<div class="section-container">
+
+    <p class="eyebrow">BACKEND IMPLEMENTATION</p>
+
+    <h2>
+      Validating and protecting lead records.
+    </h2>
+
+    <p>
+      The backend was developed using Node.js and Express.
+      PostgreSQL provides persistent storage for accepted submissions.
+    </p>
+
+    <div class="lead-grid">
+
+      <article class="lead-card">
+        <h3>Input validation</h3>
+        <p>
+          The API checks required fields and validates the UUID
+          submission identifier before attempting database insertion.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>Database integrity</h3>
+        <p>
+          A unique database constraint on submission_id prevents
+          the same submission identifier from being stored twice.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>Duplicate protection</h3>
+        <p>
+          INSERT ... ON CONFLICT DO NOTHING prevents a repeated
+          submission identifier from creating another record.
+        </p>
+      </article>
+
+    </div>
+
+    <p class="lead-subheading">
+      <strong>API response behaviour</strong>
+    </p>
+
+    <div class="lead-grid lead-api-grid">
+
+      <article class="lead-card">
+        <h3>HTTP 201</h3>
+        <p>New lead successfully inserted.</p>
+      </article>
+
+      <article class="lead-card">
+        <h3>HTTP 200</h3>
+        <p>Duplicate submission recognised; existing record returned.</p>
+      </article>
+
+      <article class="lead-card">
+        <h3>HTTP 400</h3>
+        <p>Invalid submission or missing required fields.</p>
+      </article>
+
+      <article class="lead-card">
+        <h3>HTTP 500</h3>
+        <p>Database or server-side processing error.</p>
+      </article>
+
+    </div>
+</div>
+
+</section>
+
+  </section>
+
+ <!-- Measurement -->
+<section class="methodology" id="measurement">
+
+  <div class="section-container">
+
+    <p class="eyebrow">GA4 & GTM IMPLEMENTATION</p>
+
+    <h2>
+      Measuring successful lead acceptance rather than form interaction.
+    </h2>
+
+    <p>
+      The frontend emits a custom data layer event named
+      <strong>lead_form_success</strong> only after the API confirms
+      a newly accepted submission.
+    </p>
+
+    <p>
+      Google Tag Manager listens for this custom event through
+      the trigger <strong>CE - Lead Form Success</strong>.
+      The associated GA4 event tag is named
+      <strong>GA4 - Generate Lead</strong>.
+    </p>
+
+    <p>
+      The GA4 event name is <strong>generate_lead</strong>.
+      Two event parameters are included:
+    </p>
+
+    <pre>form_id  → {{DLV - form_id}}
+lead_id  → {{DLV - lead_id}}</pre>
+
+    <p>
+      Duplicate responses do not emit another
+      lead_form_success event. This prevents the duplicate
+      submission from generating another conversion event
+      in this implementation.
+    </p>
+
+  </div>
+
+  </section>
+
+  <!-- Testing and Validation -->
+<section class="services" id="validation">
+
+  <div class="section-container">
+
+    <p class="eyebrow">TESTING & VALIDATION</p>
+
+    <h2>
+      Verifying the complete measurement journey.
+    </h2>
+
+    <div class="lead-grid">
+
+      <article class="lead-card">
+        <h3>Backend response testing</h3>
+        <p>
+          Tested new submissions, invalid requests and repeated
+          submission identifiers against the local API.
+        </p>
+        <p class="lead-status">
+          New and duplicate response paths verified.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>PostgreSQL verification</h3>
+        <p>
+          Queried the database to confirm that repeated requests
+          using the same submission identifier produced one record.
+        </p>
+        <p class="lead-status">
+          One stored record confirmed.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>GTM Preview</h3>
+        <p>
+          Used Tag Assistant Preview to inspect the custom event
+          and confirm that the GA4 - Generate Lead tag fired.
+        </p>
+        <p class="lead-status">
+          Tag firing confirmed.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>Browser Network inspection</h3>
+        <p>
+          Inspected the GA4 collection request and verified
+          generate_lead, form_id and lead_id parameters.
+        </p>
+        <p class="lead-status">
+          HTTP 204 response observed.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>GA4 DebugView</h3>
+        <p>
+          Confirmed that generate_lead appeared in the GA4
+          DebugView during the test.
+        </p>
+        <p class="lead-status">
+          Event observed.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>Concurrent duplicate test</h3>
+        <p>
+          Two requests using the same submission identifier
+          returned one new record response and one duplicate response.
+        </p>
+        <p class="lead-status">
+          Single database record confirmed.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="lead-note">
+      <strong>Measurement distinction:</strong>
+      A successful browser collection request confirms that the
+      measurement request was dispatched. It does not independently
+      prove that a genuine, qualified lead was generated or that
+      revenue was attributed.
+    </div>
+
+  </div>
+
+  </section>
+
+  <!-- Production Readiness -->
+<section class="services" id="next-steps">
+
+  <div class="section-container">
+
+    <p class="eyebrow">PRODUCTION READINESS</p>
+
+    <h2>
+      What would be required beyond the proof of concept?
+    </h2>
+
+    <p>
+      The local implementation demonstrates the measurement workflow.
+      The following improvements would be necessary before considering
+      a production deployment.
+    </p>
+
+    <div class="lead-grid">
+
+      <article class="lead-card">
+        <h3>01. Security and abuse prevention</h3>
+        <p>
+          Add stronger input validation, sanitisation, rate limiting
+          and appropriate access controls.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>02. Secure deployment</h3>
+        <p>
+          Deploy behind HTTPS with secure configuration,
+          environment management and suitable infrastructure.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>03. Reliability and monitoring</h3>
+        <p>
+          Introduce request timeouts, structured logging,
+          error monitoring, database backups and recovery procedures.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>04. Privacy and data governance</h3>
+        <p>
+          Define consent handling, data minimisation, retention
+          policies and appropriate personal-data protection.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>05. CRM integration</h3>
+        <p>
+          Connect accepted lead records to a CRM and reconcile
+          measurement events against actual business records.
+        </p>
+      </article>
+
+      <article class="lead-card">
+        <h3>06. Business outcome measurement</h3>
+        <p>
+          Extend the measurement model to support lead qualification,
+          sales outcomes and revenue attribution.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+  </section>
+
+  <!-- Technical Documentation -->
+<section class="problem" id="documentation">
+
+  <div class="section-container">
+
+    <p class="eyebrow">TECHNICAL DOCUMENTATION</p>
+
+    <h2>
+      Explore the implementation documentation.
+    </h2>
+
+    <p>
+      Supporting documentation explains the database structure,
+      backend implementation, measurement workflow and system architecture.
+    </p>
+
+    <div class="lead-documents">
+
+      <a href="01-database-schema.html" target="_blank" rel="noopener">
+        <strong>01 — PostgreSQL Database Schema</strong>
+        <span>Table structure, fields, constraints and data relationships.</span>
+      </a>
+
+      <a href="02-postgresql-backend.html" target="_blank" rel="noopener">
+        <strong>02 — PostgreSQL Backend Implementation</strong>
+        <span>API validation, database operations and duplicate protection.</span>
+      </a>
+
+      <a href="03-end-to-end-measurement.html" target="_blank" rel="noopener">
+        <strong>03 — End-to-End Measurement Validation</strong>
+        <span>Frontend events, GTM configuration and GA4 verification.</span>
+      </a>
+
+      <a href="04-lead-measurement-architecture.png" target="_blank" rel="noopener">
+        <strong>04 — System Architecture Infographic</strong>
+        <span>Visual overview of the complete measurement workflow.</span>
+      </a>
+
+      <a href="https://github.com/AdeCol-SOL/AdeCole" target="_blank" rel="noopener">
+        <strong>View the AdeCole Digital GitHub Repository</strong>
+        <span>Explore the portfolio project and supporting files.</span>
+      </a>
+
+    </div>
+
+  </div>
+  </section>
+
+  <!-- Key Takeaways -->
+<section class="problem" id="takeaways">
+
+  <div class="section-container">
+
+    <p class="eyebrow">KEY TAKEAWAYS</p>
+
+    <h2>
+      What this project demonstrates.
+    </h2>
+
+    <ul>
+      <li>Designed and tested an end-to-end lead capture and measurement workflow.</li>
+      <li>Connected a website form to a Node.js and Express API.</li>
+      <li>Implemented PostgreSQL storage and duplicate submission protection.</li>
+      <li>Configured GTM to trigger a GA4 conversion event after successful acceptance.</li>
+      <li>Validated event parameters through browser Network inspection and GA4 DebugView.</li>
+      <li>Tested duplicate handling through concurrent API requests and database queries.</li>
+    </ul>
+
+    <p>
+      <strong>Skills demonstrated:</strong>
+      JavaScript, Node.js, Express, PostgreSQL, SQL, API validation,
+      database integrity, Google Tag Manager, GA4 event tracking,
+      debugging and technical documentation.
+    </p>
+
+  </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <a href="index.html" class="logo">AdeCole Digital</a>
+      <p>
+        Digital Marketing | Google Ads | Marketing Analytics
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#projects">Case Studies</a>
+      <a href="index.html#about">About</a>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 AdeCole Digital. All rights reserved.</p>
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostgreSQL Backend Implementation | AdeCole Digital</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .documentation-page {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 60px 24px 90px;
+        }
+
+        .documentation-page h1 {
+            margin-bottom: 16px;
+        }
+
+        .documentation-page h2 {
+            margin: 36px 0 14px;
+        }
+
+        .documentation-page p,
+        .documentation-page li {
+            line-height: 1.8;
+        }
+
+        .documentation-page ul {
+            padding-left: 24px;
+        }
+        .documentation-page ol {
+    padding-left: 24px;
+    margin-left: 0;
+}
+
+.documentation-page ol li {
+    padding-left: 6px;
+}
+
+        .documentation-page pre {
+            overflow-x: auto;
+            padding: 22px;
+            margin: 20px 0;
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        .documentation-page code {
+            font-family: Consolas, monospace;
+        }
+
+        .schema-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        .schema-table th,
+        .schema-table td {
+            padding: 13px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .schema-table th {
+            background: #f1f5f9;
+        }
+
+        .documentation-note {
+            padding: 18px;
+            margin-top: 24px;
+            background: #f8fafc;
+            border-left: 4px solid #64748b;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="documentation-page">
+
+    <p class="eyebrow">TECHNICAL DOCUMENTATION</p>
+
+    <h1>PostgreSQL Backend Implementation</h1>
+
+    <p>
+        This document explains the backend implementation of the
+        AdeCole Digital end-to-end lead measurement lab, covering
+        API processing, data validation, database persistence,
+        and duplicate submission protection.
+    </p>
+
+    <h2>1. System Overview</h2>
+
+    <p>
+        The backend acts as the collection layer between the website
+        lead form and the PostgreSQL database.
+    </p>
+
+    <ul>
+        <li><strong>Runtime:</strong> Node.js</li>
+        <li><strong>Backend framework:</strong> Express</li>
+        <li><strong>Database:</strong> PostgreSQL 18</li>
+        <li><strong>Database:</strong> adecole_lead_lab</li>
+        <li><strong>Table:</strong> public.leads</li>
+    </ul>
+
+    <h2>2. Submission Processing Flow</h2>
+
+    <ol>
+        <li>A visitor completes the website lead form.</li>
+        <li>The frontend sends the submission to the Express API.</li>
+        <li>The backend validates required fields and the submission UUID.</li>
+        <li>The backend attempts to store the submission in PostgreSQL.</li>
+        <li>The database enforces uniqueness on submission_id.</li>
+        <li>The API returns a response indicating the processing result.</li>
+        <li>The frontend emits lead_form_success only for a newly accepted submission.</li>
+    </ol>
+
+    <h2>3. Data Validation</h2>
+
+    <p>
+        The API checks that required submission fields are present
+        and that the submission identifier is a valid UUID before
+        attempting database insertion.
+    </p>
+
+    <p>
+        Invalid submissions are rejected with an HTTP 400 response.
+        This prevents requests that fail the implemented validation
+        checks from being stored as accepted leads.
+    </p>
+
+    <h2>4. Database Persistence</h2>
+
+    <p>
+        Accepted submissions are stored in the PostgreSQL
+        <strong>public.leads</strong> table.
+        The table contains the lead details, a unique submission
+        identifier, and a timestamp.
+    </p>
+
+    <pre><code>CREATE TABLE leads (
+    id UUID PRIMARY KEY,
+    submission_id UUID NOT NULL UNIQUE,
+    full_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    message TEXT NOT NULL,
+    received_at TIMESTAMPTZ DEFAULT NOW()
+);</code></pre>
+
+    <p>
+        The primary key identifies each database record.
+        The unique submission_id constraint provides an additional
+        safeguard against duplicate submissions.
+    </p>
+
+    <h2>5. Duplicate Submission Protection</h2>
+
+    <p>
+        The backend uses PostgreSQL conflict handling to prevent
+        a repeated submission identifier from creating another
+        database record.
+    </p>
+
+    <pre><code>INSERT INTO leads (
+    id,
+    submission_id,
+    full_name,
+    email,
+    message
+)
+VALUES ($1, $2, $3, $4, $5)
+ON CONFLICT (submission_id) DO NOTHING;</code></pre>
+
+    <p>
+        When a submission identifier already exists, the database
+        does not insert another record. The backend can then
+        distinguish a new submission from a duplicate.
+    </p>
+
+    <h2>6. API Response Behaviour</h2>
+
+    <table class="schema-table">
+        <thead>
+            <tr>
+                <th>HTTP Status</th>
+                <th>Result</th>
+                <th>Meaning</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>201</td>
+                <td>New submission</td>
+                <td>Submission accepted and stored.</td>
+            </tr>
+            <tr>
+                <td>200</td>
+                <td>Duplicate submission</td>
+                <td>Existing submission identifier detected; no additional record created.</td>
+            </tr>
+            <tr>
+                <td>400</td>
+                <td>Invalid request</td>
+                <td>Required validation checks failed.</td>
+            </tr>
+            <tr>
+                <td>500</td>
+                <td>Server error</td>
+                <td>Database or server-side processing error.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>7. Testing and Validation</h2>
+
+    <p>
+        The local implementation was tested to verify that the
+        backend and database behaved as expected.
+    </p>
+
+    <ul>
+        <li>New submissions returned HTTP 201.</li>
+        <li>Repeated submission identifiers returned HTTP 200.</li>
+        <li>Invalid requests returned HTTP 400.</li>
+        <li>A concurrent duplicate test produced one new record and one duplicate response.</li>
+        <li>PostgreSQL contained only one record for the tested submission identifier.</li>
+        <li>The frontend did not emit another lead_form_success event for the duplicate.</li>
+    </ul>
+
+    <h2>8. Production Readiness Considerations</h2>
+
+    <p>
+        The implementation demonstrates a tested local proof of concept.
+        Before production deployment, additional controls would be required.
+    </p>
+
+    <ul>
+        <li>Stronger input validation and sanitisation.</li>
+        <li>Rate limiting and abuse protection.</li>
+        <li>Secure access control and secret management.</li>
+        <li>HTTPS and secure deployment configuration.</li>
+        <li>Request timeouts and structured error handling.</li>
+        <li>Logging, monitoring, and alerting.</li>
+        <li>Privacy, consent, and data retention policies.</li>
+        <li>Database backup and recovery procedures.</li>
+    </ul>
+
+    <div class="documentation-note">
+        <strong>Implementation scope:</strong>
+        This backend was implemented and tested locally as a portfolio
+        proof of concept. It has not been presented as a live production
+        service or a deployed client solution.
+    </div>
+
+    <p style="margin-top: 36px;">
+        <a href="lead-measurement-case-study.html">
+            ← Return to Lead Measurement Case Study
+        </a>
+    </p>
+
+</main>
+
+</body>
+</html>

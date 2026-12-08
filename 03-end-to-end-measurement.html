@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End-to-End Lead Measurement | AdeCole Digital</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .documentation-page {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 60px 24px 90px;
+        }
+
+        .documentation-page h1 {
+            margin-bottom: 16px;
+        }
+
+        .documentation-page h2 {
+            margin: 36px 0 14px;
+        }
+
+        .documentation-page p,
+        .documentation-page li {
+            line-height: 1.8;
+        }
+
+        .documentation-page ul,
+        .documentation-page ol {
+            padding-left: 24px;
+            margin-left: 0;
+        }
+
+        .documentation-page ol li {
+            padding-left: 6px;
+        }
+
+        .documentation-page pre {
+            overflow-x: auto;
+            padding: 22px;
+            margin: 20px 0;
+            background: #0f172a;
+            color: #e2e8f0;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        .documentation-page code {
+            font-family: Consolas, monospace;
+        }
+
+        .documentation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        .documentation-table th,
+        .documentation-table td {
+            padding: 13px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .documentation-table th {
+            background: #f1f5f9;
+        }
+
+        .documentation-note {
+            padding: 18px;
+            margin-top: 24px;
+            background: #f8fafc;
+            border-left: 4px solid #64748b;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="documentation-page">
+
+    <p class="eyebrow">TECHNICAL DOCUMENTATION</p>
+
+    <h1>End-to-End Lead Measurement</h1>
+
+    <p>
+        This document describes how a website lead form submission
+        travels through the backend collection service and becomes
+        a measurable conversion event in Google Analytics 4 (GA4).
+    </p>
+
+    <h2>1. Measurement Objective</h2>
+
+    <p>
+        The objective was to implement and test a measurement flow
+        that records successful lead submissions rather than treating
+        every form interaction as a completed conversion.
+    </p>
+
+    <p>
+        The implementation separates the collection of lead data
+        from the analytics event used to measure a successful
+        submission.
+    </p>
+
+    <h2>2. End-to-End Measurement Flow</h2>
+
+    <ol>
+        <li>A visitor completes the website lead form.</li>
+        <li>The frontend sends the submission to the Express API.</li>
+        <li>The backend validates the request.</li>
+        <li>PostgreSQL stores a new accepted submission.</li>
+        <li>The API confirms successful processing to the frontend.</li>
+        <li>The frontend pushes a <code>lead_form_success</code> event to the data layer.</li>
+        <li>Google Tag Manager detects the custom event.</li>
+        <li>GTM fires the GA4 event tag.</li>
+        <li>GA4 receives the <code>generate_lead</code> event.</li>
+    </ol>
+
+    <h2>3. Data Layer Event</h2>
+
+    <p>
+        The frontend emits the custom event only after the backend
+        confirms a newly accepted submission.
+    </p>
+
+    <pre><code>dataLayer.push({
+    event: "lead_form_success",
+    form_id: "lead-form",
+    lead_id: "generated-lead-uuid"
+});</code></pre>
+
+    <p>
+        The event carries two useful parameters:
+    </p>
+
+    <ul>
+        <li><strong>form_id:</strong> Identifies the submitted form.</li>
+        <li><strong>lead_id:</strong> Identifies the accepted lead record.</li>
+    </ul>
+
+    <p>
+        The values shown above illustrate the event structure;
+        the actual lead_id is generated for each accepted submission.
+    </p>
+
+    <h2>4. Google Tag Manager Configuration</h2>
+
+    <p>
+        A custom event trigger listens for the successful submission
+        event pushed into the data layer.
+    </p>
+
+    <table class="documentation-table">
+        <thead>
+            <tr>
+                <th>GTM Component</th>
+                <th>Configuration</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Trigger</td>
+                <td>CE - Lead Form Success</td>
+            </tr>
+            <tr>
+                <td>Trigger type</td>
+                <td>Custom Event</td>
+            </tr>
+            <tr>
+                <td>Event name</td>
+                <td>lead_form_success</td>
+            </tr>
+            <tr>
+                <td>GA4 event tag</td>
+                <td>GA4 - Generate Lead</td>
+            </tr>
+            <tr>
+                <td>GA4 event name</td>
+                <td>generate_lead</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>5. GA4 Event Parameters</h2>
+
+    <p>
+        The GA4 event tag sends the following parameters:
+    </p>
+
+    <table class="documentation-table">
+        <thead>
+            <tr>
+                <th>Parameter</th>
+                <th>GTM Variable</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>form_id</td>
+                <td>DLV - form_id</td>
+                <td>Identifies the form that generated the event.</td>
+            </tr>
+            <tr>
+                <td>lead_id</td>
+                <td>DLV - lead_id</td>
+                <td>Connects the analytics event to the accepted lead identifier.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>6. Validation and Testing</h2>
+
+    <p>
+        The implementation was tested locally using GTM Preview,
+        browser developer tools, Network inspection, and GA4 DebugView.
+    </p>
+
+    <table class="documentation-table">
+        <thead>
+            <tr>
+                <th>Test</th>
+                <th>Observed Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>New lead submission</td>
+                <td>Backend returned HTTP 201.</td>
+            </tr>
+            <tr>
+                <td>GTM Preview</td>
+                <td>Custom event trigger detected the successful submission and the GA4 tag fired.</td>
+            </tr>
+            <tr>
+                <td>Network inspection</td>
+                <td>GA4 collect request contained generate_lead and the expected parameters.</td>
+            </tr>
+            <tr>
+                <td>GA4 DebugView</td>
+                <td>generate_lead event was observed.</td>
+            </tr>
+            <tr>
+                <td>Duplicate submission</td>
+                <td>Backend returned HTTP 200 for the duplicate; no second lead_form_success event was emitted.</td>
+            </tr>
+            <tr>
+                <td>Database verification</td>
+                <td>Only one record existed for the tested submission identifier.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>7. Measurement Integrity</h2>
+
+    <p>
+        The key design decision is to trigger the conversion event
+        after successful backend acceptance, not simply when a visitor
+        clicks the submit button or interacts with the form.
+    </p>
+
+    <ul>
+        <li>Form interaction is not treated as a completed lead.</li>
+        <li>Backend validation takes place before the success event.</li>
+        <li>Duplicate submissions do not produce another success event.</li>
+        <li>The lead identifier supports correlation between the stored record and the analytics event.</li>
+    </ul>
+
+    <div class="documentation-note">
+        <strong>Measurement scope:</strong>
+        This lab verifies the local form-to-backend-to-GTM-to-GA4
+        event flow. It does not establish advertising-platform
+        attribution, revenue outcomes, or production deployment.
+    </div>
+
+    <h2>8. Further Improvements</h2>
+
+    <ul>
+        <li>Implement production-grade consent enforcement.</li>
+        <li>Review analytics data minimisation and privacy requirements.</li>
+        <li>Test across browsers and devices.</li>
+        <li>Monitor collection errors and event delivery.</li>
+        <li>Evaluate server-side tagging where appropriate.</li>
+        <li>Validate conversion reporting before connecting advertising optimisation.</li>
+    </ul>
+
+    <p style="margin-top: 36px;">
+        <a href="lead-measurement-case-study.html">
+            ← Return to Lead Measurement Case Study
+        </a>
+    </p>
+
+</main>
+
+</body>
+</html>
