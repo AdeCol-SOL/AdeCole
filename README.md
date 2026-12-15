@@ -53,7 +53,19 @@ git push
 
 **GitHub:** Adecol-SOL
 ## System Architecture
+## Portfolio Case Studies
 
+### Website Tracking & Conversion Measurement
+
+- [Squarespace Contact Form Measurement](./Squarespace-contact-measurement-case-study.html) — implementation of a custom JavaScript MutationObserver, Google Tag Manager Custom Event trigger, and GA4 `generate_lead` conversion tracking.
+
+- [End-to-End Lead Capture & Measurement](./lead-measurement-case-study.html) — independent proof of concept connecting website form submissions, a Node.js and Express API, PostgreSQL storage, duplicate-submission protection, GTM, and GA4.
+
+### Data Analytics
+
+- [Cyclistic Bike-Share Rider Behavior Analysis](./cyclistic-case-study.html) — analysis of more than 6.1 million bike-share trips to identify differences between casual riders and annual members.
+
+- [Bellabeat Smart Device Behavior Analysis](./bellabeat-case-study.html) — analysis of activity, sleep, and sedentary behavior using Python and Pandas.
 ![AdeCole Digital Lead Measurement Architecture](./04-lead-measurement-architecture.png)
 
 The diagram illustrates the complete lead journey from website form submission through backend processing, PostgreSQL persistence, Google Tag Manager, and GA4 conversion measurement.
