@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Squarespace Contact Form Measurement | AdeCole Digital</title>
+
+    <meta name="description"
+        content="An independent technical proof-of-concept demonstrating custom Squarespace contact form success detection using JavaScript MutationObserver, Google Tag Manager and GA4 lead conversion tracking.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .squarespace-case-study {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            line-height: 1.8;
+        }
+
+        .squarespace-case-study .section-container {
+            width: min(1100px, 90%);
+            margin: 0 auto;
+        }
+
+        .squarespace-case-study section {
+            padding: 42px 0;
+        }
+
+        .squarespace-case-study h2 {
+            margin-bottom: 18px;
+        }
+
+        .squarespace-case-study h3 {
+            margin: 24px 0 10px;
+        }
+
+        .squarespace-case-study .case-hero {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 75px 24px 55px;
+            background: #f8fafc;
+            box-sizing: border-box;
+        }
+
+        .squarespace-case-study .case-hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+            margin: 15px 0 20px;
+        }
+
+        .squarespace-case-study .eyebrow {
+            color: #64748b;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .squarespace-case-study .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .squarespace-case-study .case-card {
+            padding: 24px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+        }
+
+        .squarespace-case-study .case-card h3 {
+            margin-top: 0;
+        }
+
+        .squarespace-case-study .case-card p {
+            margin-bottom: 0;
+        }
+
+        .squarespace-case-study .case-status {
+            color: #166534;
+            font-weight: 700;
+        }
+
+        .squarespace-case-study .case-note {
+            padding: 20px;
+            background: #f8fafc;
+            border-left: 4px solid #64748b;
+            margin: 22px 0;
+        }
+
+        .squarespace-case-study .case-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .squarespace-case-study table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 480px;
+        }
+
+        .squarespace-case-study th,
+        .squarespace-case-study td {
+            padding: 13px 15px;
+            border: 1px solid #e5e7eb;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .squarespace-case-study th {
+            background: #f8fafc;
+        }
+
+        .squarespace-case-study pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        .squarespace-case-study code {
+            overflow-wrap: anywhere;
+        }
+
+        .squarespace-case-study li {
+            margin-bottom: 9px;
+        }
+
+        .squarespace-case-study .case-doc-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 12px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .squarespace-case-study .case-doc-link:hover {
+            background: #f8fafc;
+        }
+
+        .squarespace-case-study .case-architecture {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .squarespace-case-study .architecture-step {
+            flex: 1 1 170px;
+            padding: 18px 14px;
+            text-align: center;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .squarespace-case-study .architecture-arrow {
+            color: #64748b;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 800px) {
+            .squarespace-case-study .case-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .squarespace-case-study {
+                padding: 0 18px;
+            }
+
+            .squarespace-case-study .case-hero {
+                padding: 50px 18px 35px;
+            }
+
+            .squarespace-case-study section {
+                padding: 30px 0;
+            }
+
+            .squarespace-case-study .case-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .squarespace-case-study .architecture-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                AdeCole Digital
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+
+                <a href="index.html#services">Services</a>
+                <a href="index.html#assessment">Assessment</a>
+                <a href="index.html#projects">Case Studies</a>
+                <a href="index.html#insights">Insights</a>
+                <a href="index.html#about">About</a>
+            </div>
+
+            <a href="index.html#assessment-lead" class="nav-cta">
+                Request a Consultation
+            </a>
+        </nav>
+    </header>
+
+    <main class="squarespace-case-study">
+
+        <!-- HERO -->
+        <div class="case-hero">
+            <p class="eyebrow">Marketing Analytics · GA4 · Google Tag Manager</p>
+
+            <h1>Measuring Successful Lead Submissions on Squarespace</h1>
+
+            <p>
+                Implementing custom form-success detection with JavaScript
+                MutationObserver, Google Tag Manager and Google Analytics 4
+                to measure verified contact-form conversions.
+            </p>
+
+            <p class="case-status">
+                Implementation completed and live-tested.
+            </p>
+
+            <p>
+                <strong>Project type:</strong> Independent technical
+                proof-of-concept
+            </p>
+        </div>
+
+        <!-- OVERVIEW -->
+        <section>
+            <div class="section-container">
+                <h2>1. Project Overview</h2>
+
+                <p>
+                    This project investigated how to measure successful contact-form
+                    submissions on a Squarespace website when standard automatic
+                    form tracking did not reliably record completed submissions.
+                </p>
+
+                <p>
+                    The objective was to ensure that a lead conversion was recorded
+                    only after Squarespace displayed its successful-submission
+                    confirmation, rather than counting a button click or an
+                    attempted browser form submission.
+                </p>
+
+                <div class="case-grid">
+                    <div class="case-card">
+                        <h3>Website Platform</h3>
+                        <p>Squarespace trial website</p>
+                    </div>
+
+                    <div class="case-card">
+                        <h3>Tag Management</h3>
+                        <p>Google Tag Manager</p>
+                    </div>
+
+                    <div class="case-card">
+                        <h3>Analytics</h3>
+                        <p>Google Analytics 4</p>
+                    </div>
+                </div>
+        </section>
+        </div>
+        <!-- CHALLENGE -->
+        <section>
+            <div class="section-container">
+                <h2>2. The Measurement Challenge</h2>
+
+                <p>
+                    Initial testing showed that GA4 recorded page views and form
+                    starts, but did not automatically record a corresponding
+                    successful form submission as a <code>form_submit</code> event.
+                </p>
+
+                <p>
+                    GTM also detected a native browser form-submit event with
+                    <code>gtm.formCanceled: true</code>. However, Squarespace
+                    subsequently processed the test submission and displayed
+                    its confirmation message.
+                </p>
+
+                <p>
+                    A GTM Element Visibility trigger was also tested against the
+                    dynamically displayed success message, but it did not produce
+                    the expected visibility event during validation.
+                </p>
+
+                <div class="case-note">
+                    <strong>Measurement decision:</strong>
+                    A successful conversion needed to be based on the actual
+                    Squarespace success state, not the initial browser form-submit
+                    attempt.
+                </div>
+        </section>
+        </div>
+
+        <!-- SOLUTION -->
+        <section>
+            <div class="section-container">
+                <h2>3. Technical Solution</h2>
+
+                <p>
+                    A Custom HTML tag containing a JavaScript MutationObserver
+                    was implemented in Google Tag Manager.
+                </p>
+
+                <p>
+                    The listener monitors DOM changes on the Contact page and
+                    checks for the expected Squarespace confirmation message:
+                    <code>Thank you!</code>
+                </p>
+
+                <p>
+                    Once the confirmation is detected, the script pushes a
+                    custom event into the GTM data layer.
+                </p>
+
+                <div class="case-architecture">
+                    <div class="architecture-step">
+                        Squarespace Contact Form
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        MutationObserver
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        GTM Custom Event
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        GA4 generate_lead
+                    </div>
+                </div>
+        </section>
+        </div>
+        <!-- IMPLEMENTATION -->
+        <section>
+            <div class="section-container">
+                <h2>4. GTM Implementation</h2>
+
+                <h3>Custom HTML Listener</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <tr>
+                            <th>Configuration</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>Tag name</td>
+                            <td>HTML - Squarespace Contact Form Success Listener</td>
+                        </tr>
+                        <tr>
+                            <td>Tag type</td>
+                            <td>Custom HTML</td>
+                        </tr>
+                        <tr>
+                            <td>Firing trigger</td>
+                            <td>Initialization - All Pages</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>Custom Event Trigger</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <tr>
+                            <th>Configuration</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>Trigger name</td>
+                            <td>CE - Squarespace Contact Form Success</td>
+                        </tr>
+                        <tr>
+                            <td>Trigger type</td>
+                            <td>Custom Event</td>
+                        </tr>
+                        <tr>
+                            <td>Event name</td>
+                            <td><code>squarespace_contact_form_success</code></td>
+                        </tr>
+                        <tr>
+                            <td>Firing condition</td>
+                            <td>All Custom Events matching the event name</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <h3>GA4 Event Tag</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <tr>
+                            <th>Configuration</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td>Tag name</td>
+                            <td>GA4 - Generate Lead - Contact Form Success</td>
+                        </tr>
+                        <tr>
+                            <td>Tag type</td>
+                            <td>Google Analytics: GA4 Event</td>
+                        </tr>
+                        <tr>
+                            <td>Measurement ID</td>
+                            <td><code>G-MQVLZ78SRR</code></td>
+                        </tr>
+                        <tr>
+                            <td>Event name</td>
+                            <td><code>generate_lead</code></td>
+                        </tr>
+                        <tr>
+                            <td>Firing trigger</td>
+                            <td>CE - Squarespace Contact Form Success</td>
+                        </tr>
+                    </table>
+                </div>
+        </section>
+        </div>
+        <!-- VALIDATION -->
+        <section>
+            <div class="section-container">
+                <h2>5. Testing and Validation</h2>
+
+                <p>
+                    The implementation was tested using a dummy Contact form
+                    submission on the Squarespace trial website.
+                </p>
+
+                <div class="case-grid">
+                    <div class="case-card">
+                        <h3>Squarespace Confirmation</h3>
+                        <p>
+                            The Contact form displayed the
+                            <code>Thank you!</code> success message.
+                        </p>
+                        <p class="case-status">Verified</p>
+                    </div>
+
+                    <div class="case-card">
+                        <h3>GTM Data Layer</h3>
+                        <p>
+                            The custom event
+                            <code>squarespace_contact_form_success</code>
+                            appeared exactly once in the tested page load.
+                        </p>
+                        <p class="case-status">Verified</p>
+                    </div>
+
+                    <div class="case-card">
+                        <h3>GA4 Collection</h3>
+                        <p>
+                            A GA4 collection request for
+                            <code>generate_lead</code> was observed using the
+                            intended Measurement ID.
+                        </p>
+                        <p class="case-status">Verified</p>
+                    </div>
+                </div>
+
+                <h3>GA4 Realtime Results</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event name</th>
+                                <th>Observed event count</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>page_view</code></td>
+                                <td>2</td>
+                            </tr>
+                            <tr>
+                                <td><code>form_start</code></td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td><code>generate_lead</code></td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td><code>session_start</code></td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td><code>user_engagement</code></td>
+                                <td>1</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    The GA4 Realtime report subsequently displayed
+                    <code>generate_lead</code>. The event was also enabled as
+                    a GA4 key event.
+                </p>
+
+                <div class="case-note">
+                    These counts represent the observed test session, not
+                    production traffic or a measure of actual customer acquisition.
+                </div>
+        </section>
+        </div>
+        <!-- LEARNINGS -->
+        <section>
+            <div class="section-container">
+                <h2>6. Technical Lessons Learned</h2>
+
+                <h3>Successful outcomes matter more than attempted interactions</h3>
+                <p>
+                    A form-submit attempt is not necessarily a completed lead.
+                    Conversion measurement should reflect a verified success state.
+                </p>
+
+                <h3>Dynamic websites require careful event detection</h3>
+                <p>
+                    Squarespace displayed the success message dynamically.
+                    MutationObserver provided a way to monitor the DOM for that
+                    change and respond when the confirmation appeared.
+                </p>
+
+                <h3>Independent validation is important</h3>
+                <p>
+                    Tag Assistant Preview did not connect reliably during the
+                    investigation. Browser inspection, data-layer checks and
+                    GA4 Realtime provided alternative evidence for validating
+                    the implementation.
+                </p>
+
+                <h3>Tracking must be tested end to end</h3>
+                <p>
+                    The presence of a GTM tag or trigger does not prove that a
+                    conversion is being measured. Validation covered the
+                    Squarespace confirmation, GTM custom event and GA4 collection.
+                </p>
+        </section>
+        </div>
+        <!-- LIMITATIONS -->
+        <section>
+            <div class="section-container">
+                <h2>7. Limitations and Considerations</h2>
+
+                <ul>
+                    <li>
+                        The implementation was tested on one Squarespace Contact form.
+                    </li>
+                    <li>
+                        The listener depends on the <code>/contact</code> page path
+                        and the exact <code>Thank you!</code> confirmation text.
+                    </li>
+                    <li>
+                        Changes to Squarespace page markup or confirmation behaviour
+                        may require code updates.
+                    </li>
+                    <li>
+                        The listener prevents repeated event pushes within one page
+                        load, but does not provide persistent or backend-level
+                        duplicate-submission protection.
+                    </li>
+                    <li>
+                        The implementation does not attach a unique lead ID to the
+                        GA4 event or integrate with a CRM.
+                    </li>
+                    <li>
+                        The test environment does not establish production reliability
+                        or performance under real visitor traffic.
+                    </li>
+                    <li>
+                        The existing Squarespace native GA4 integration and GTM
+                        Google tag were retained. Potential duplicate page-view
+                        behaviour should be assessed separately before production use.
+                    </li>
+                </ul>
+        </section>
+        </div>
+        <!-- OUTCOME -->
+        <section>
+            <div class="section-container">
+                <h2>8. Project Outcome</h2>
+
+                <p>
+                    The project successfully demonstrated an alternative approach
+                    to measuring Squarespace contact-form conversions when
+                    automatic form tracking and a standard Element Visibility
+                    trigger did not produce the required result.
+                </p>
+
+                <p>
+                    The custom success listener generated a GTM Custom Event,
+                    which activated a GA4 Event tag and transmitted
+                    <code>generate_lead</code> to the intended GA4 property.
+                </p>
+
+                <p>
+                    The event appeared in GA4 Realtime and was subsequently
+                    enabled as a key event.
+                </p>
+
+                <div class="case-note">
+                    <strong>Project classification:</strong>
+                    Independent technical proof-of-concept conducted on a
+                    Squarespace trial website. This was not a paid client
+                    engagement or a production deployment.
+                </div>
+        </section>
+        </div>
+        <!-- DOCUMENTATION -->
+        <section>
+            <div class="section-container">
+                <h2>9. Technical Documentation</h2>
+
+                <p>
+                    The accompanying technical implementation document records
+                    the investigation, GTM configuration, JavaScript implementation,
+                    validation evidence, limitations and lessons learned.
+                </p>
+
+                <a class="case-doc-link" href="Squarespace-Contact-Measurement-Implementation.md" target="_blank"
+                    rel="noopener">
+                    View Technical Implementation Notes
+                </a>
+        </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">AdeCole Digital</a>
+                <p>
+                    Digital Marketing | Google Ads | Marketing Analytics
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#projects">Case Studies</a>
+                <a href="index.html#about">About</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 AdeCole Digital. All rights reserved.</p>
+            </div>
+
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
