@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Squarespace Marketing Attribution &amp; Conversion Journey | AdeCole Digital</title>
+
+<meta name="description"
+    content="An independent GA4 marketing analytics investigation examining UTM campaign tracking, visitor journey funnels, lead conversion attribution and acquisition reporting using a Squarespace trial website.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .squarespace-case-study {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            line-height: 1.8;
+        }
+
+        .squarespace-case-study .section-container {
+            width: min(1100px, 90%);
+            margin: 0 auto;
+        }
+
+        .squarespace-case-study section {
+            padding: 42px 0;
+        }
+
+        .squarespace-case-study h2 {
+            margin-bottom: 18px;
+        }
+
+        .squarespace-case-study h3 {
+            margin: 24px 0 10px;
+        }
+
+        .squarespace-case-study .case-hero {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 75px 24px 55px;
+            background: #f8fafc;
+            box-sizing: border-box;
+        }
+
+        .squarespace-case-study .case-hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+            margin: 15px 0 20px;
+        }
+
+        .squarespace-case-study .eyebrow {
+            color: #64748b;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .squarespace-case-study .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .squarespace-case-study .case-card {
+            padding: 24px;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+        }
+
+        .squarespace-case-study .case-card h3 {
+            margin-top: 0;
+        }
+
+        .squarespace-case-study .case-card p {
+            margin-bottom: 0;
+        }
+
+        .squarespace-case-study .case-status {
+            color: #166534;
+            font-weight: 700;
+        }
+
+        .squarespace-case-study .case-note {
+            padding: 20px;
+            background: #f8fafc;
+            border-left: 4px solid #64748b;
+            margin: 22px 0;
+        }
+
+        .squarespace-case-study .case-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .squarespace-case-study table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 480px;
+        }
+
+        .squarespace-case-study th,
+        .squarespace-case-study td {
+            padding: 13px 15px;
+            border: 1px solid #e5e7eb;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .squarespace-case-study th {
+            background: #f8fafc;
+        }
+
+        .squarespace-case-study pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+
+        .squarespace-case-study code {
+            overflow-wrap: anywhere;
+        }
+
+        .squarespace-case-study li {
+            margin-bottom: 9px;
+        }
+
+        .squarespace-case-study .case-doc-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 12px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            color: #1d4ed8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .squarespace-case-study .case-doc-link:hover {
+            background: #f8fafc;
+        }
+
+        .squarespace-case-study .case-architecture {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .squarespace-case-study .architecture-step {
+            flex: 1 1 170px;
+            padding: 18px 14px;
+            text-align: center;
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .squarespace-case-study .architecture-arrow {
+            color: #64748b;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 800px) {
+            .squarespace-case-study .case-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .squarespace-case-study {
+                padding: 0 18px;
+            }
+
+            .squarespace-case-study .case-hero {
+                padding: 50px 18px 35px;
+            }
+
+            .squarespace-case-study section {
+                padding: 30px 0;
+            }
+
+            .squarespace-case-study .case-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .squarespace-case-study .architecture-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                AdeCole Digital
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+                ☰
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html#services">Services</a>
+                <a href="index.html#assessment">Assessment</a>
+                <a href="index.html#projects">Case Studies</a>
+                <a href="index.html#insights">Insights</a>
+                <a href="index.html#about">About</a>
+            </div>
+
+            <a href="index.html#assessment-lead" class="nav-cta">
+                Request a Consultation
+            </a>
+        </nav>
+    </header>
+
+    <main class="squarespace-case-study">
+
+        <!-- HERO -->
+        <div class="case-hero">
+            <p class="eyebrow">Marketing Attribution · GA4 · Conversion Journey Analysis</p>
+
+            <h1>Squarespace Marketing Attribution &amp; Conversion Journey</h1>
+
+            <p>
+                Investigating how campaign parameters, visitor interactions and
+                lead-conversion events are collected and reported in Google
+                Analytics 4, from campaign landing through successful form submission.
+            </p>
+
+            <p class="case-status">
+                Independent measurement investigation completed.
+            </p>
+
+            <p>
+                <strong>Project type:</strong> Independent analytics
+                proof-of-concept using a Squarespace trial website
+            </p>
+        </div>
+
+        <!-- OVERVIEW -->
+        <section>
+            <div class="section-container">
+                <h2>1. Project Overview</h2>
+
+                <p>
+                    This investigation examined how GA4 records and reports a
+                    visitor journey from a campaign-tagged landing page to a
+                    successful contact-form submission.
+                </p>
+
+                <p>
+                    The objective was to validate campaign UTM parameters,
+                    investigate session continuity across key events, explore
+                    the conversion journey, and compare acquisition reporting
+                    with observed browser-level collection evidence.
+                </p>
+
+                <div class="case-grid">
+                    <div class="case-card">
+                        <h3>Website Platform</h3>
+                        <p>Squarespace trial website</p>
+                    </div>
+
+                    <div class="case-card">
+                        <h3>Analytics</h3>
+                        <p>Google Analytics 4</p>
+                    </div>
+
+                    <div class="case-card">
+                        <h3>Tag Management</h3>
+                        <p>Google Tag Manager</p>
+                    </div>
+                </div>
+
+                <div class="case-note">
+                    <strong>Scope:</strong>
+                    This was an independent portfolio experiment, not a paid
+                    client engagement or a production analytics deployment.
+                    The Squarespace website remained private during the
+                    investigation.
+                </div>
+            </div>
+        </section>
+
+        <!-- MEASUREMENT DESIGN -->
+        <section>
+            <div class="section-container">
+                <h2>2. Measurement Design</h2>
+
+                <p>
+                    The investigation connected campaign acquisition data
+                    with three stages of the contact-page journey:
+                </p>
+
+                <div class="case-architecture">
+                    <div class="architecture-step">
+                        Campaign URL with UTM parameters
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        Contact page landing
+                        <br>
+                        <code>page_view</code>
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        Form interaction
+                        <br>
+                        <code>form_start</code>
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        Successful lead
+                        <br>
+                        <code>generate_lead</code>
+                    </div>
+                </div>
+
+                <p>
+                    The campaign parameters were used to examine acquisition
+                    attribution, while GA4 events provided evidence of the
+                    visitor's progression through the contact-form journey.
+                </p>
+
+                <h3>Measurement components</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>UTM campaign parameters</td>
+                                <td>Identify the controlled campaign source,
+                                    medium, campaign, ID and content.</td>
+                            </tr>
+                            <tr>
+                                <td><code>page_view</code></td>
+                                <td>Record the contact-page landing.</td>
+                            </tr>
+                            <tr>
+                                <td><code>form_start</code></td>
+                                <td>Record form interaction.</td>
+                            </tr>
+                            <tr>
+                                <td><code>generate_lead</code></td>
+                                <td>Record the successful form conversion.</td>
+                            </tr>
+                            <tr>
+                                <td>GA4 Explorations</td>
+                                <td>Examine the visitor journey and
+                                    acquisition-to-conversion reporting.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- UTM VALIDATION -->
+        <section>
+            <div class="section-container">
+                <h2>3. Campaign Tracking and UTM Validation</h2>
+
+                <p>
+                    A controlled campaign URL was used to test whether GA4
+                    collected the intended manual campaign parameters and
+                    associated them with the lead-conversion event.
+                </p>
+
+                <h3>Controlled campaign parameters</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Test value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>utm_source</code></td>
+                                <td><code>google</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>utm_medium</code></td>
+                                <td><code>cpc</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>utm_campaign</code></td>
+                                <td><code>adecole_lead_measurement</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>utm_id</code></td>
+                                <td><code>AC-LAB2-001</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>utm_content</code></td>
+                                <td><code>contact_page_cta</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Browser-level validation</h3>
+
+                <p>
+                    Network inspection showed that the controlled
+                    <code>page_view</code> and <code>generate_lead</code>
+                    collection requests shared the same client ID and
+                    session ID. The requests also contained the intended
+                    UTM campaign values.
+                </p>
+
+                <p>
+                    This provided browser-level evidence that the campaign
+                    parameters were collected and that the landing and lead
+                    events belonged to the same observed session.
+                </p>
+
+                <h3>GA4 attribution validation</h3>
+
+                <p>
+                    A subsequent GA4 Exploration displayed the controlled
+                    lead with the expected session manual campaign
+                    information:
+                </p>
+
+                <div class="case-grid">
+                    <div class="case-card">
+                        <h3>Campaign ID</h3>
+                        <p><code>AC-LAB2-001</code></p>
+                    </div>
+
+                    <div class="case-card">
+                        <h3>Campaign</h3>
+                        <p><code>adecole_lead_measurement</code></p>
+                    </div>
+
+                    <div class="case-card">
+                        <h3>Source / Medium</h3>
+                        <p><code>google / cpc</code></p>
+                    </div>
+                </div>
+
+                <p>
+                    The reported campaign content was also
+                    <code>contact_page_cta</code>.
+                </p>
+
+                <div class="case-note">
+                    <strong>Finding:</strong>
+                    The controlled test lead was subsequently reported with
+                    the intended manual campaign ID, campaign name, source,
+                    medium and content. This validates the controlled test;
+                    it does not establish attribution accuracy across all
+                    visitors or campaigns.
+                </div>
+            </div>
+        </section>
+
+        <!-- FUNNEL -->
+        <section>
+            <div class="section-container">
+                <h2>4. Visitor Journey and Funnel Exploration</h2>
+
+                <p>
+                    A GA4 Funnel Exploration was configured to examine
+                    progression through the contact-page journey.
+                </p>
+
+                <h3>Funnel configuration</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Step</th>
+                                <th>Event</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><code>page_view</code></td>
+                                <td>Contact-page landing</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><code>form_start</code></td>
+                                <td>Form interaction</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><code>generate_lead</code></td>
+                                <td>Successful lead conversion</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Observed funnel results</h3>
+
+                <p>
+                    For the December 19, 2026 exploration, the funnel
+                    displayed one active user at each of the three steps.
+                    The breakdown by Session default channel group showed
+                    Paid Search for the observed journey.
+                </p>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Funnel step</th>
+                                <th>Observed users</th>
+                                <th>Channel group</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Contact page landing</td>
+                                <td>1</td>
+                                <td>Paid Search</td>
+                            </tr>
+                            <tr>
+                                <td>Form interaction</td>
+                                <td>1</td>
+                                <td>Paid Search</td>
+                            </tr>
+                            <tr>
+                                <td>Lead conversion</td>
+                                <td>1</td>
+                                <td>Paid Search</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Funnel elapsed time</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transition</th>
+                                <th>Reported elapsed time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Landing to form interaction</td>
+                                <td>22 minutes 01 second</td>
+                            </tr>
+                            <tr>
+                                <td>Form interaction to lead conversion</td>
+                                <td>1 minute 43 seconds</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="case-note">
+                    <strong>Interpretation limitation:</strong>
+                    The reported 22-minute interval between landing and
+                    form interaction did not align with the near-immediate
+                    submission observed during the controlled test.
+                    The discrepancy was not resolved. Funnel elapsed time
+                    should therefore not be interpreted as verified active
+                    browsing time or as a confirmed measure of user
+                    behaviour in this experiment.
+                </div>
+
+                <p>
+                    The one-user funnel demonstrates an observed sequence
+                    through the configured steps. It is not a statistically
+                    meaningful conversion rate and does not establish the
+                    expected performance of a Paid Search campaign.
+                </p>
+
+                <h3>Separate browser session validation</h3>
+
+                <p>
+                    A separate December 20 browser test showed
+                    <code>page_view</code>, <code>form_start</code> and
+                    <code>generate_lead</code> requests sharing the same
+                    client ID and session ID. This provided additional
+                    browser-level evidence of session continuity.
+                </p>
+
+                <p>
+                    This was a separate test from the December 19 funnel
+                    exploration and should not be treated as the same
+                    visitor session or as a correction to the funnel's
+                    elapsed-time result.
+                </p>
+            </div>
+        </section>
+
+        <!-- ACQUISITION REPORTING -->
+        <section>
+            <div class="section-container">
+                <h2>5. Acquisition-to-Conversion Reporting</h2>
+
+                <p>
+                    A GA4 Free form Exploration was created to examine
+                    acquisition source and medium alongside sessions,
+                    engaged sessions, engagement rate, key events and
+                    session key event rate.
+                </p>
+
+                <p>
+                    The reporting period was December 17–20, 2026.
+                    The source / medium breakdown below records the
+                    observed reporting output.
+                </p>
+
+                <h3>Session source / medium results</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Session source / medium</th>
+                                <th>Sessions</th>
+                                <th>Engaged sessions</th>
+                                <th>Engagement rate</th>
+                                <th>Key events</th>
+                                <th>Session key event rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>google / cpc</code></td>
+                                <td>6</td>
+                                <td>5</td>
+                                <td>83.33%</td>
+                                <td>2</td>
+                                <td>33.33%</td>
+                            </tr>
+                            <tr>
+                                <td><code>chatgpt.com / cpc</code></td>
+                                <td>2</td>
+                                <td>2</td>
+                                <td>100%</td>
+                                <td>2</td>
+                                <td>100%</td>
+                            </tr>
+                            <tr>
+                                <td><code>(not set)</code></td>
+                                <td>1</td>
+                                <td>0</td>
+                                <td>0%</td>
+                                <td>1</td>
+                                <td>100%</td>
+                            </tr>
+                            <tr>
+                                <td><code>(direct) / (none)</code></td>
+                                <td>2</td>
+                                <td>2</td>
+                                <td>100%</td>
+                                <td>1</td>
+                                <td>50%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>GA4 total</strong></td>
+                                <td><strong>10</strong></td>
+                                <td><strong>9</strong></td>
+                                <td><strong>90%</strong></td>
+                                <td><strong>6</strong></td>
+                                <td><strong>60%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="case-note">
+                    <strong>Reporting discrepancy:</strong>
+                    The visible source / medium session rows sum to 11,
+                    while the GA4 total reports 10 sessions. This
+                    difference persisted after simplifying the
+                    Exploration to Session source / medium and Sessions,
+                    and was also observed in the standard Traffic
+                    acquisition report. The cause was not established.
+                    The figures are presented as observed rather than
+                    reconciled.
+                </div>
+
+                <h3>Campaign-level observations</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Campaign</th>
+                                <th>Source / medium</th>
+                                <th>Channel group</th>
+                                <th>Sessions</th>
+                                <th>Key events</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>adecole_lead_measurement</code></td>
+                                <td><code>google / cpc</code></td>
+                                <td>Paid Search</td>
+                                <td>2</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td><code>squarespace_lead_test_profile1</code></td>
+                                <td><code>google / cpc</code></td>
+                                <td>Paid Search</td>
+                                <td>1</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td><code>squarespace_lead_test</code></td>
+                                <td><code>chatgpt.com / cpc</code></td>
+                                <td>Paid Other</td>
+                                <td>2</td>
+                                <td>2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p>
+                    Other Google CPC test campaigns appeared in the
+                    Exploration without recorded key events. These
+                    campaign observations reflect a small collection
+                    of controlled test sessions, not comparative
+                    campaign performance.
+                </p>
+
+                <h3>Data quality and sampling checks</h3>
+
+                <p>
+                    GA4 displayed a data-quality notice indicating that
+                    some attribution data was not set. The report also
+                    indicated that the Exploration was unsampled and
+                    based on 100% of available data.
+                </p>
+
+                <p>
+                    Sampling was therefore not indicated as the cause
+                    of the session-count difference. However, the
+                    available evidence did not establish whether the
+                    attribution notice explained the discrepancy.
+                </p>
+
+                <div class="case-note">
+                    <strong>Reporting conclusion:</strong>
+                    The session totals did not reconcile between the
+                    visible rows and GA4's overall total. This remains
+                    an unresolved reporting observation, not a
+                    confirmed explanation of a GA4 defect.
+                </div>
+            </div>
+        </section>
+
+        <!-- FINDINGS -->
+        <section>
+            <div class="section-container">
+                <h2>6. Key Findings</h2>
+
+                <h3>Controlled UTM collection was validated</h3>
+                <p>
+                    Browser network evidence showed the intended campaign
+                    parameters on the controlled landing and lead events.
+                    GA4 subsequently reported the test lead with the
+                    expected manual campaign information.
+                </p>
+
+                <h3>Session continuity was observed</h3>
+                <p>
+                    Browser-level checks showed matching client and
+                    session identifiers across the relevant events in
+                    separate controlled tests.
+                </p>
+
+                <h3>The funnel showed a complete observed journey</h3>
+                <p>
+                    The December 19 funnel displayed one user at each
+                    configured stage, with Paid Search as the reported
+                    channel group. The small sample and unresolved
+                    elapsed-time discrepancy limit interpretation.
+                </p>
+
+                <h3>Acquisition reporting exposed a reconciliation issue</h3>
+                <p>
+                    The visible source / medium session rows summed to
+                    11 while GA4 reported 10 sessions overall. The
+                    difference persisted across the tested reporting
+                    views and remained unexplained.
+                </p>
+
+                <h3>Reporting requires more than a single successful test</h3>
+                <p>
+                    Validating event collection and campaign attribution
+                    is only part of measurement assurance. Reporting
+                    totals, attribution dimensions, session continuity
+                    and the interpretation of small samples also need
+                    to be examined.
+                </p>
+            </div>
+        </section>
+
+        <!-- LIMITATIONS -->
+        <section>
+            <div class="section-container">
+                <h2>7. Limitations and Considerations</h2>
+
+                <ul>
+                    <li>
+                        The investigation used a private Squarespace
+                        trial website and controlled test activity,
+                        not a public production website.
+                    </li>
+                    <li>
+                        The observed sample was small and is not
+                        representative of normal visitor or campaign
+                        performance.
+                    </li>
+                    <li>
+                        The controlled UTM test validates the observed
+                        test lead's campaign information, not attribution
+                        accuracy across all possible visitor journeys.
+                    </li>
+                    <li>
+                        The December 19 funnel's reported elapsed time
+                        between landing and form interaction did not
+                        match the near-immediate submission observed
+                        during testing. The discrepancy remains unresolved.
+                    </li>
+                    <li>
+                        The December 20 browser session validation was
+                        a separate test and was not the same session
+                        used in the December 19 funnel.
+                    </li>
+                    <li>
+                        GA4 reported 10 sessions overall while the
+                        visible source / medium rows summed to 11.
+                        The cause was not established.
+                    </li>
+                    <li>
+                        GA4 displayed a notice about some attribution
+                        data not being set. The available evidence did
+                        not establish that this notice caused the
+                        session-count discrepancy.
+                    </li>
+                    <li>
+                        The Exploration was reported as unsampled,
+                        based on 100% of available data. This does not
+                        explain or resolve the reporting difference.
+                    </li>
+                    <li>
+                        The investigation does not establish campaign
+                        return on investment, incremental conversions,
+                        or actual customer acquisition performance.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- OUTCOME -->
+        <section>
+            <div class="section-container">
+                <h2>8. Project Outcome</h2>
+
+                <p>
+                    The investigation demonstrated how campaign UTM
+                    parameters and GA4 events can be examined together
+                    to understand a controlled contact-page journey.
+                </p>
+
+                <p>
+                    It validated the collection of the intended UTM
+                    values for a controlled test lead, examined
+                    browser-level session continuity, and used GA4
+                    Explorations to investigate funnel progression
+                    and acquisition reporting.
+                </p>
+
+                <p>
+                    The investigation also identified two reporting
+                    questions that could not be resolved from the
+                    available evidence: the funnel's elapsed-time
+                    discrepancy and the difference between the
+                    visible session rows and the GA4 total.
+                </p>
+
+                <div class="case-note">
+                    <strong>Project classification:</strong>
+                    Independent marketing analytics investigation
+                    conducted using a private Squarespace trial
+                    website. This was not a paid client engagement
+                    or a production deployment.
+                </div>
+            </div>
+        </section>
+
+        <!-- DOCUMENTATION -->
+        <section>
+            <div class="section-container">
+                <h2>9. Investigation Documentation</h2>
+
+                <p>
+                    The accompanying investigation document records
+                    the measurement configuration, controlled UTM
+                    validation, visitor journey exploration,
+                    acquisition reporting results, unresolved
+                    discrepancies and interpretation limitations.
+                </p>
+
+                <a class="case-doc-link"
+                    href="Squarespace-Marketing-Attribution-Visitor-Journey-Investigation.md"
+                    target="_blank"
+                    rel="noopener">
+                    View Marketing Attribution &amp; Visitor Journey Investigation
+                </a>
+
+                <p>
+                    The related technical implementation is documented
+                    separately in the
+                    <a href="Squarespace-contact-measurement-case-study.html">
+                        Squarespace Contact Form Measurement case study
+                    </a>.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">AdeCole Digital</a>
+                <p>
+                    Digital Marketing | Google Ads | Marketing Analytics
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#services">Services</a>
+                <a href="index.html#projects">Case Studies</a>
+                <a href="index.html#about">About</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 AdeCole Digital. All rights reserved.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
