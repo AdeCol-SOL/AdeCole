@@ -321,3 +321,145 @@ These findings are retained as limitations rather than attributed to an unverifi
 Final status: Campaign attribution and visitor journey collection validated in controlled testing; elapsed-time and page-view discrepancies unresolved.
 
 Independent portfolio laboratory exercise. Not a client implementation or production advertising campaign.
+
+Acquisition-to-Conversion Reporting Findings
+
+Reporting configuration
+
+GA4 exploration: Lab 2 — Acquisition to Conversion Report
+
+Date range: December 17–20, 2026
+
+Primary dimension: Session source / medium
+
+Additional dimensions examined: Session campaign, Session default channel group, Event name
+
+Metrics: Total users, Sessions, Engaged sessions, Engagement rate, Key events, Session key event rate
+
+Data quality: Exploration reported 100% of available data; no sampling.
+
+Acquisition performance
+
+Session source / medium
+
+Sessions
+
+Engaged sessions
+
+Engagement rate
+
+Key events
+
+Session key event rate
+
+google / cpc
+
+6
+
+5
+
+83.33%
+
+2
+
+33.33%
+
+chatgpt.com / cpc
+
+2
+
+2
+
+100%
+
+2
+
+100%
+
+(not set)
+
+1
+
+0
+
+0%
+
+1
+
+100%
+
+(direct) / (none)
+
+2
+
+2
+
+100%
+
+1
+
+50%
+
+GA4 reported total
+
+10
+
+9
+
+90%
+
+6
+
+60%
+
+Percentages and metrics are reproduced from the GA4 report. Session key event rate is not the same as the proportion of users who converted.
+
+Campaign-level observations
+
+adecole_lead_measurement (google / cpc, Paid Search): 2 sessions and 1 key event.
+
+squarespace_lead_test_profile1 (google / cpc, Paid Search): 1 session and 1 key event.
+
+squarespace_lead_test (chatgpt.com / cpc, Paid Other): 2 sessions and 2 key events.
+
+Other Google CPC test campaigns were recorded without key events in the campaign-level report.
+
+These are small test samples, not evidence of comparative channel or campaign effectiveness.
+
+Acquisition reporting discrepancy
+
+The GA4 reported total was 10 sessions, while the visible source/medium rows summed to 11:
+
+google / cpc: 6
+
+chatgpt.com / cpc: 2
+
+(not set): 1
+
+(direct) / (none): 2
+
+The difference persisted after simplifying the Free form exploration to one row dimension (Session source / medium) and one metric (Sessions). It also persisted in the standard Traffic acquisition report.
+
+The exploration indicated that 100% of available data was used, ruling out sampling as the explanation. GA4 also displayed an attribution warning stating that some attribution data was not set.
+
+Status: unresolved. The available evidence does not establish why the visible source/medium session counts exceed the reported total. The discrepancy is retained rather than artificially reconciled.
+
+Interpretation and limitations
+
+Session source / medium and Session campaign describe session acquisition, not the independent attribution of every event.
+
+(not set) indicates missing dimension data; its presence does not establish the cause of the session-count discrepancy.
+
+The controlled campaign test demonstrated successful UTM collection and subsequent GA4 campaign attribution for a generate_lead event.
+
+The visitor journey funnel recorded one user progressing through contact-page landing, form interaction, and lead conversion. This is a single-user observation, not a representative conversion rate.
+
+Funnel elapsed-time results did not agree with the timing observed during the controlled browser test; the difference remains unresolved.
+
+The Squarespace site was a private trial environment. Findings demonstrate an independent measurement proof of concept, not production or client deployment.
+
+Conclusion
+
+The lab demonstrated campaign parameter collection, session-level acquisition reporting, form interaction measurement, lead-event collection, and a GA4 visitor-journey funnel. It also identified reporting limitations that should be investigated before using these figures for business decisions.
+
+The results should be interpreted as a controlled portfolio experiment with a small sample, not as evidence of sustained marketing performance.
