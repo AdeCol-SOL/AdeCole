@@ -1,21 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://adecol-sol.github.io/AdeCole/</loc>
-  </url>
-  <url>
-    <loc>https://adecol-sol.github.io/AdeCole/bellabeat-case-study.html</loc>
-  </url>
-  <url>
-    <loc>https://adecol-sol.github.io/AdeCole/cyclistic-case-study.html</loc>
-  </url>
-  <url>
-    <loc>https://adecol-sol.github.io/AdeCole/marketing-channel-case-study.html</loc>
-  </url>
-  <url>
-    <loc>https://adecol-sol.github.io/AdeCole/shopify-tracking-case-study.html</loc>
-</url>
-<url>
-    <loc>https://adecol-sol.github.io/AdeCole/influencer-campaign-measurement.html</loc>
-</url>
+
+    <url>
+        <loc>https://adecol-sol.github.io/AdeCole/</loc>
+    </url>
+
+    <url>
+        <loc>https://adecol-sol.github.io/AdeCole/bellabeat-case-study.html</loc>
+    </url>
+
+    <url>
+        <loc>https://adecol-sol.github.io/AdeCole/cyclistic-case-study.html</loc>
+    </url>
+
+    <url>
+        <loc>https://adecol-sol.github.io/AdeCole/marketing-channel-case-study.html</loc>
+    </url>
+
+    <url>
+        <loc>https://adecol-sol.github.io/AdeCole/shopify-tracking-case-study.html</loc>
+    </url>
+
+    <url>
+        <loc>https://adecol-sol.github.io/AdeCole/influencer-campaign-measurement.html</loc>
+    </url>
+
+    <url>
+        <loc>https://adecol-sol.github.io/AdeCole/Squarespace-contact-measurement-case-study.html</loc>
+    </url>
+
+    <url>
+        <loc>https://adecol-sol.github.io/AdeCole/Squarespace-marketing-attribution-case-study.html</loc>
+    </url>
+
+    <url>
+        <loc>https://adecol-sol.github.io/AdeCole/WooCommerce-ecommerce_measurement_case_study.html</loc>
+    </url>
+
 </urlset>
