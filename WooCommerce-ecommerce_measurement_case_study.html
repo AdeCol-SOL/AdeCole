@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Measuring the WooCommerce Ecommerce Journey with GA4 and Google Tag Manager | AdeCole Digital</title>
+
+    <meta name="description"
+        content="An independent WooCommerce ecommerce measurement lab implementing and testing GA4 ecommerce events, Google Tag Manager, wishlist tracking, purchase measurement and data quality.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================
+           WOOCOMMERCE CASE STUDY
+        ========================================= */
+
+        .woocommerce-case-study {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            color: #334155;
+            line-height: 1.8;
+            box-sizing: border-box;
+        }
+
+        .woocommerce-case-study *,
+        .woocommerce-case-study *::before,
+        .woocommerce-case-study *::after {
+            box-sizing: border-box;
+        }
+
+        /* Hero */
+
+        .woocommerce-case-study .case-hero {
+            width: 100%;
+            padding: 76px 0 64px;
+            background: #fff;
+        }
+
+        .woocommerce-case-study .case-hero-content,
+        .woocommerce-case-study .section-container {
+            width: min(1100px, 90%);
+            margin: 0 auto;
+        }
+
+        .woocommerce-case-study .case-eyebrow,
+        .woocommerce-case-study .section-eyebrow {
+            margin: 0 0 12px;
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .woocommerce-case-study h1,
+        .woocommerce-case-study h2,
+        .woocommerce-case-study h3 {
+            color: #0f172a;
+            line-height: 1.25;
+        }
+
+        .woocommerce-case-study h1 {
+            max-width: 850px;
+            margin: 16px 0 20px;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+        }
+
+        .woocommerce-case-study h2 {
+            margin: 0 0 18px;
+            font-size: clamp(1.6rem, 3vw, 2rem);
+        }
+
+        .woocommerce-case-study h3 {
+            margin: 24px 0 10px;
+            font-size: 1.1rem;
+        }
+
+        .woocommerce-case-study .case-intro {
+            max-width: 780px;
+            margin-bottom: 20px;
+            font-size: 1.12rem;
+        }
+
+        .woocommerce-case-study .case-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .woocommerce-case-study .case-meta span {
+            padding: 7px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            color: #475569;
+            font-size: 0.88rem;
+        }
+
+        /* Numbered sections */
+
+        .woocommerce-case-study .case-section {
+            padding: 42px 0;
+            border-top: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .woocommerce-case-study .section-number {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: #64748b;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+        }
+
+        /* Cards */
+
+        .woocommerce-case-study .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin: 28px 0;
+        }
+
+        .woocommerce-case-study .case-card {
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .woocommerce-case-study .case-card h3 {
+            margin-top: 0;
+        }
+
+        .woocommerce-case-study .case-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .woocommerce-case-study .case-note {
+            margin: 24px 0;
+            padding: 18px 22px;
+            border-left: 4px solid #64748b;
+            background: #fff;
+        }
+
+        .woocommerce-case-study .case-note strong {
+            color: #0f172a;
+        }
+
+        /* Tables */
+
+        .woocommerce-case-study .case-table-wrap {
+            overflow-x: auto;
+            margin: 24px 0;
+            background: #fff;
+        }
+
+        .woocommerce-case-study table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.94rem;
+        }
+
+        .woocommerce-case-study th,
+        .woocommerce-case-study td {
+            padding: 12px 14px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .woocommerce-case-study th {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        /* Architecture */
+
+        .woocommerce-case-study .case-architecture {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 28px 0;
+        }
+
+        .woocommerce-case-study .architecture-step {
+            flex: 1 1 145px;
+            min-width: 135px;
+            padding: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: #fff;
+            color: #0f172a;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .woocommerce-case-study .architecture-arrow {
+            color: #64748b;
+            font-size: 1.3rem;
+        }
+
+        /* Code */
+
+        .woocommerce-case-study code {
+            padding: 2px 5px;
+            border-radius: 3px;
+            background: #e2e8f0;
+            overflow-wrap: anywhere;
+        }
+
+        .woocommerce-case-study pre {
+            overflow-x: auto;
+            padding: 18px;
+            border-radius: 7px;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        .woocommerce-case-study pre code {
+            padding: 0;
+            background: transparent;
+            color: inherit;
+        }
+
+        /* Lists and links */
+
+        .woocommerce-case-study ul,
+        .woocommerce-case-study ol {
+            padding-left: 22px;
+        }
+
+        .woocommerce-case-study li {
+            margin-bottom: 8px;
+        }
+
+        .woocommerce-case-study .case-links {
+            padding-left: 20px;
+        }
+
+        .woocommerce-case-study .case-links a {
+            overflow-wrap: anywhere;
+        }
+
+        .woocommerce-case-study .case-cta {
+            margin-top: 30px;
+        }
+
+        .woocommerce-case-study .case-cta a {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 5px;
+            background: #0f172a;
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .woocommerce-case-study .case-cta a:hover {
+            background: #334155;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 760px) {
+            .woocommerce-case-study .case-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .woocommerce-case-study .architecture-arrow {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .woocommerce-case-study {
+                padding: 0 18px;
+            }
+
+            .woocommerce-case-study .case-hero {
+                padding: 50px 0 35px;
+            }
+
+            .woocommerce-case-study .case-section {
+                padding: 30px 0;
+            }
+
+            .woocommerce-case-study .case-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .woocommerce-case-study .case-meta {
+                gap: 8px;
+            }
+
+            .woocommerce-case-study .case-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Site Header -->
+
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                AdeCole
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html#services">Services</a>
+                <a href="index.html#assessment">Assessment</a>
+                <a href="index.html#projects">Case Studies</a>
+                <a href="index.html#insights">Insights</a>
+                <a href="index.html#about">About</a>
+            </div>
+
+            <a href="index.html#contact" class="nav-cta">
+                Request a Consultation
+            </a>
+
+        </nav>
+    </header>
+
+
+    <!-- WooCommerce Case Study -->
+
+    <main class="woocommerce-case-study">
+
+        <!-- HERO -->
+
+        <section class="case-hero">
+            <div class="case-hero-content">
+
+                <p class="case-eyebrow">
+                    Ecommerce Analytics · Independent Measurement Lab
+                </p>
+
+                <h1>
+                    Measuring the WooCommerce Ecommerce Journey with GA4 and Google Tag Manager
+                </h1>
+
+                <p class="case-intro">
+                    An independent implementation and measurement investigation
+                    exploring how ecommerce interactions can be captured,
+                    validated and evaluated across a WooCommerce storefront.
+                </p>
+
+                <p>
+                    The project examines standard ecommerce events, custom
+                    wishlist interactions, purchase tracking, event parameters
+                    and the differences between browser-side implementation
+                    evidence and GA4 reporting.
+                </p>
+
+                <div class="case-meta">
+                    <span>WooCommerce</span>
+                    <span>Google Analytics 4</span>
+                    <span>Google Tag Manager</span>
+                    <span>Ecommerce Measurement</span>
+                </div>
+
+                <div class="case-note">
+                    <strong>Project context:</strong>
+                    This is an independent local proof of concept. It is not
+                    a production ecommerce deployment or a commercial store.
+                    Testing was performed with controlled product and order data.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 01 PROJECT OVERVIEW -->
+
+        <section class="case-section" id="overview">
+            <div class="section-container">
+
+                <span class="section-number">01 / PROJECT OVERVIEW</span>
+
+                <p class="section-eyebrow">The measurement objective</p>
+
+                <h2>
+                    Make the ecommerce journey observable and measurable.
+                </h2>
+
+                <p>
+                    Ecommerce platforms generate a sequence of interactions
+                    as visitors browse products, add items to their carts,
+                    begin checkout and complete orders. Measuring these
+                    interactions consistently requires more than installing
+                    an analytics tag.
+                </p>
+
+                <p>
+                    This lab was designed to examine how WooCommerce
+                    ecommerce data is generated, transferred through the
+                    data layer, processed by Google Tag Manager and received
+                    by Google Analytics 4.
+                </p>
+
+                <div class="case-grid">
+
+                    <article class="case-card">
+                        <h3>Implementation</h3>
+                        <p>
+                            Configure the ecommerce measurement environment
+                            and connect WooCommerce interactions to GA4
+                            through Google Tag Manager.
+                        </p>
+                    </article>
+
+                    <article class="case-card">
+                        <h3>Validation</h3>
+                        <p>
+                            Test event triggers, tag execution, event
+                            parameters and the resulting GA4 DebugView
+                            evidence.
+                        </p>
+                    </article>
+
+                    <article class="case-card">
+                        <h3>Data quality</h3>
+                        <p>
+                            Investigate parameter consistency, wishlist
+                            behaviour, transaction reporting and observed
+                            discrepancies.
+                        </p>
+                    </article>
+
+                </div>
+
+                <h3>Project objectives</h3>
+
+                <ul>
+                    <li>Implement the standard GA4 ecommerce event journey.</li>
+                    <li>Measure wishlist additions and removals.</li>
+                    <li>Validate purchase tracking using a controlled order.</li>
+                    <li>Inspect product identifiers, values and item parameters.</li>
+                    <li>Document implementation limitations and further QA requirements.</li>
+                </ul>
+
+                <h3>Technical environment</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Configuration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Store platform</td>
+                                <td>WooCommerce 11.4.1</td>
+                            </tr>
+                            <tr>
+                                <td>Store currency</td>
+                                <td>NGN</td>
+                            </tr>
+                            <tr>
+                                <td>Tag management</td>
+                                <td>Google Tag Manager — GTM-NN9QNJJM</td>
+                            </tr>
+                            <tr>
+                                <td>GA4 property ID</td>
+                                <td>571538401</td>
+                            </tr>
+                            <tr>
+                                <td>GA4 Measurement ID</td>
+                                <td>G-FHFD8MYCEB</td>
+                            </tr>
+                            <tr>
+                                <td>Ecommerce integration</td>
+                                <td>GTM4WP 2.1.2</td>
+                            </tr>
+                            <tr>
+                                <td>Wishlist integration</td>
+                                <td>TI WooCommerce Wishlist 2.15.1</td>
+                            </tr>
+                            <tr>
+                                <td>Test product</td>
+                                <td>AdeCole Test Moisturizer</td>
+                            </tr>
+                            <tr>
+                                <td>Product SKU</td>
+                                <td>AC-SKIN-001</td>
+                            </tr>
+                            <tr>
+                                <td>Test product price</td>
+                                <td>₦10,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 02 MEASUREMENT ARCHITECTURE -->
+
+        <section class="case-section" id="architecture">
+            <div class="section-container">
+
+                <span class="section-number">02 / MEASUREMENT ARCHITECTURE</span>
+
+                <p class="section-eyebrow">Implementation design</p>
+
+                <h2>
+                    Connect storefront activity to analytics reporting.
+                </h2>
+
+                <p>
+                    The measurement architecture uses WooCommerce and its
+                    integration layer to make ecommerce interaction data
+                    available to Google Tag Manager. GTM processes the
+                    relevant events and sends configured event data to GA4.
+                </p>
+
+                <div class="case-architecture">
+
+                    <div class="architecture-step">
+                        WooCommerce<br>
+                        <small>Storefront interactions</small>
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        GTM4WP<br>
+                        <small>Ecommerce data layer</small>
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        Google Tag Manager<br>
+                        <small>Triggers and tags</small>
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        Google Analytics 4<br>
+                        <small>Events and reporting</small>
+                    </div>
+
+                </div>
+
+                <h3>Implementation responsibilities</h3>
+
+                <div class="case-grid">
+
+                    <article class="case-card">
+                        <h3>WooCommerce</h3>
+                        <p>
+                            Provides the product, cart, checkout and order
+                            interactions being measured.
+                        </p>
+                    </article>
+
+                    <article class="case-card">
+                        <h3>GTM4WP</h3>
+                        <p>
+                            Exposes ecommerce information through the
+                            data layer for GTM to process.
+                        </p>
+                    </article>
+
+                    <article class="case-card">
+                        <h3>GTM and GA4</h3>
+                        <p>
+                            GTM manages event triggers and tags; GA4
+                            receives the configured analytics events.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div class="case-note">
+                    <strong>Important distinction:</strong>
+                    The presence of an event in the data layer does not
+                    independently prove that a GA4 event was transmitted
+                    or recorded. Each stage requires separate validation.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 03 ECOMMERCE EVENT IMPLEMENTATION -->
+
+        <section class="case-section" id="ecommerce-events">
+            <div class="section-container">
+
+                <span class="section-number">03 / ECOMMERCE EVENT IMPLEMENTATION</span>
+
+                <p class="section-eyebrow">Standard ecommerce journey</p>
+
+                <h2>
+                    Measure product discovery through checkout.
+                </h2>
+
+                <p>
+                    The standard ecommerce workflow was tested across
+                    product listing, product selection, product detail,
+                    cart and checkout interactions.
+                </p>
+
+                <div class="case-architecture">
+
+                    <div class="architecture-step">view_item_list</div>
+                    <span class="architecture-arrow">→</span>
+                    <div class="architecture-step">select_item</div>
+                    <span class="architecture-arrow">→</span>
+                    <div class="architecture-step">view_item</div>
+                    <span class="architecture-arrow">→</span>
+                    <div class="architecture-step">add_to_cart</div>
+                    <span class="architecture-arrow">→</span>
+                    <div class="architecture-step">begin_checkout</div>
+
+                </div>
+
+                <h3>Event implementation evidence</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>GA4 event</th>
+                                <th>Interaction measured</th>
+                                <th>Observed status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>view_item_list</code></td>
+                                <td>Product listing viewed</td>
+                                <td>Tested in GTM Preview and GA4</td>
+                            </tr>
+                            <tr>
+                                <td><code>select_item</code></td>
+                                <td>Product selected from a listing</td>
+                                <td>Tested in GTM Preview and GA4</td>
+                            </tr>
+                            <tr>
+                                <td><code>view_item</code></td>
+                                <td>Product detail viewed</td>
+                                <td>Tested in GTM Preview and GA4</td>
+                            </tr>
+                            <tr>
+                                <td><code>add_to_cart</code></td>
+                                <td>Product added to cart</td>
+                                <td>Tested in GTM Preview and GA4</td>
+                            </tr>
+                            <tr>
+                                <td><code>begin_checkout</code></td>
+                                <td>Checkout initiated</td>
+                                <td>Tested in GTM Preview and GA4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Product data</h3>
+
+                <p>
+                    The test product was configured with the following
+                    identifying information:
+                </p>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Observed value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>item_id</td>
+                                <td>AC-SKIN-001</td>
+                            </tr>
+                            <tr>
+                                <td>item_name</td>
+                                <td>AdeCole Test Moisturizer</td>
+                            </tr>
+                            <tr>
+                                <td>item_category</td>
+                                <td>Skincare</td>
+                            </tr>
+                            <tr>
+                                <td>price</td>
+                                <td>10000</td>
+                            </tr>
+                            <tr>
+                                <td>quantity</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>currency</td>
+                                <td>NGN</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="case-note">
+                    <strong>Identifier distinction:</strong>
+                    The WooCommerce product ID (13), product SKU
+                    (AC-SKIN-001) and wishlist's internal row identifier
+                    are different identifiers. They should not be treated
+                    as interchangeable.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 04 WISHLIST MEASUREMENT -->
+
+        <section class="case-section" id="wishlist">
+            <div class="section-container">
+
+                <span class="section-number">04 / CUSTOM WISHLIST MEASUREMENT</span>
+
+                <p class="section-eyebrow">Custom interaction tracking</p>
+
+                <h2>
+                    Extend ecommerce measurement beyond the standard event set.
+                </h2>
+
+                <p>
+                    Wishlist interactions were implemented using custom
+                    browser-side success listeners connected to the
+                    TI WooCommerce Wishlist plugin.
+                </p>
+
+                <p>
+                    The listeners detect successful wishlist changes and
+                    push custom events into the data layer. Google Tag
+                    Manager then uses those events to trigger GA4 event tags.
+                </p>
+
+                <div class="case-architecture">
+
+                    <div class="architecture-step">
+                        Wishlist interaction
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        Custom success listener
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        Data layer event
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        GTM event tag
+                    </div>
+
+                    <span class="architecture-arrow">→</span>
+
+                    <div class="architecture-step">
+                        GA4 event
+                    </div>
+
+                </div>
+
+                <h3>Wishlist event mapping</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Custom data layer event</th>
+                                <th>GA4 event</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>wishlist_add_success</code></td>
+                                <td><code>add_to_wishlist</code></td>
+                                <td>Successful wishlist addition</td>
+                            </tr>
+                            <tr>
+                                <td><code>wishlist_remove_success</code></td>
+                                <td><code>remove_from_wishlist</code></td>
+                                <td>Successful wishlist removal</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Wishlist addition</h3>
+
+                <p>
+                    The addition workflow was tested with ecommerce
+                    information, including currency, value and product
+                    item data. The resulting GA4 event included the
+                    product's identifying information.
+                </p>
+
+                <h3>Wishlist removal</h3>
+
+                <p>
+                    The removal workflow was also tested. The resulting
+                    GA4 event included scalar product information:
+                </p>
+
+                <ul>
+                    <li><code>product_id</code>: 13</li>
+                    <li><code>product_type</code>: simple</li>
+                    <li><code>currency</code>: NGN</li>
+                    <li><code>value</code>: 10000</li>
+                    <li><code>item_id</code>: AC-SKIN-001</li>
+                    <li><code>item_name</code>: AdeCole Test Moisturizer</li>
+                    <li><code>item_category</code>: Skincare</li>
+                </ul>
+
+                <div class="case-note">
+                    <strong>Observed limitation:</strong>
+                    The standard ecommerce <code>items</code> array was
+                    not successfully transmitted with the removal event
+                    during the documented testing. The scalar product
+                    parameters were observed instead. This remains a
+                    separate data-quality issue for further investigation.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 05 PURCHASE TRACKING -->
+
+        <section class="case-section" id="purchase-tracking">
+            <div class="section-container">
+
+                <span class="section-number">05 / PURCHASE TRACKING AND TRANSACTION VALIDATION</span>
+
+                <p class="section-eyebrow">Transaction measurement</p>
+
+                <h2>
+                    Validate purchase events against controlled order activity.
+                </h2>
+
+                <p>
+                    Purchase tracking was tested using a controlled
+                    WooCommerce order. The purpose was to verify whether
+                    a completed order could trigger the purchase tag and
+                    produce a corresponding GA4 event.
+                </p>
+
+                <h3>Purchase workflow</h3>
+
+                <div class="case-architecture">
+
+                    <div class="architecture-step">WooCommerce order</div>
+                    <span class="architecture-arrow">→</span>
+                    <div class="architecture-step">Order confirmation</div>
+                    <span class="architecture-arrow">→</span>
+                    <div class="architecture-step">GTM purchase tag</div>
+                    <span class="architecture-arrow">→</span>
+                    <div class="architecture-step">GA4 purchase event</div>
+
+                </div>
+
+                <h3>Controlled transaction evidence</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Evidence point</th>
+                                <th>Observed result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>WooCommerce test order</td>
+                                <td>Order #18</td>
+                            </tr>
+                            <tr>
+                                <td>Payment method</td>
+                                <td>Cash on Delivery test configuration</td>
+                            </tr>
+                            <tr>
+                                <td>GTM Preview</td>
+                                <td>Purchase tag executed successfully</td>
+                            </tr>
+                            <tr>
+                                <td>GA4 DebugView</td>
+                                <td>Purchase event observed</td>
+                            </tr>
+                            <tr>
+                                <td>GA4 Exploration</td>
+                                <td>Transaction ID 18 observed with one purchase event</td>
+                            </tr>
+                            <tr>
+                                <td>Test item revenue</td>
+                                <td>₦10,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="case-note">
+                    <strong>Reporting qualification:</strong>
+                    Order #18 was a controlled test order, not a commercial
+                    sale. Its appearance in GA4 demonstrates the tested
+                    tracking workflow, not actual business revenue.
+                </div>
+
+                <p>
+                    A separate earlier test order, #17, was not present
+                    in the purchase exploration. The reason was not
+                    conclusively established and remains an open
+                    investigation point.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- 06 VALIDATION -->
+
+        <section class="case-section" id="validation">
+            <div class="section-container">
+
+                <span class="section-number">06 / VALIDATION AND OBSERVED RESULTS</span>
+
+                <p class="section-eyebrow">Evidence-based testing</p>
+
+                <h2>
+                    Validate each stage of the measurement process.
+                </h2>
+
+                <p>
+                    The implementation was tested across several evidence
+                    layers. Each layer answers a different question and
+                    should not be treated as interchangeable proof.
+                </p>
+
+                <div class="case-grid">
+
+                    <article class="case-card">
+                        <h3>Data layer</h3>
+                        <p>
+                            Confirm whether WooCommerce or custom
+                            implementation code generated the expected
+                            event and associated information.
+                        </p>
+                    </article>
+
+                    <article class="case-card">
+                        <h3>GTM Preview</h3>
+                        <p>
+                            Inspect event recognition, trigger matching
+                            and successful tag execution.
+                        </p>
+                    </article>
+
+                    <article class="case-card">
+                        <h3>GA4 DebugView</h3>
+                        <p>
+                            Inspect received events and their visible
+                            parameters in the GA4 debugging interface.
+                        </p>
+                    </article>
+
+                </div>
+
+                <h3>Validation sequence</h3>
+
+                <ol>
+                    <li>Perform the relevant storefront interaction.</li>
+                    <li>Inspect the corresponding data layer event.</li>
+                    <li>Confirm that the intended GTM trigger matches.</li>
+                    <li>Verify that the relevant tag executes.</li>
+                    <li>Inspect the GA4 event in DebugView.</li>
+                    <li>Review reporting evidence where applicable.</li>
+                </ol>
+
+                <div class="case-note">
+                    <strong>Network inspection:</strong>
+                    A blank or unhelpful Network panel was encountered
+                    during part of the investigation. The event validation
+                    therefore relied on the available GTM Preview,
+                    DebugView and reporting evidence. A complete
+                    event-by-event network request audit was deferred.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 07 TECHNICAL FINDINGS -->
+
+        <section class="case-section" id="technical-findings">
+            <div class="section-container">
+
+                <span class="section-number">07 / TECHNICAL FINDINGS AND DATA QUALITY</span>
+
+                <p class="section-eyebrow">What the implementation revealed</p>
+
+                <h2>
+                    Event execution and data quality are separate questions.
+                </h2>
+
+                <p>
+                    Testing demonstrated that an event can execute while
+                    still requiring additional investigation into the
+                    consistency and accuracy of its parameters.
+                </p>
+
+                <h3>Observed findings</h3>
+
+                <div class="case-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Area</th>
+                                <th>Observation</th>
+                                <th>Interpretation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Standard ecommerce events</td>
+                                <td>Core browsing, cart and checkout events tested successfully.</td>
+                                <td>Basic ecommerce event implementation was demonstrated.</td>
+                            </tr>
+                            <tr>
+                                <td>Wishlist addition</td>
+                                <td>Custom event and GA4 event included ecommerce product data.</td>
+                                <td>Custom interaction measurement was demonstrated.</td>
+                            </tr>
+                            <tr>
+                                <td>Wishlist removal</td>
+                                <td>Scalar product parameters were observed; standard items array was not successfully transmitted.</td>
+                                <td>Removal payload requires further QA.</td>
+                            </tr>
+                            <tr>
+                                <td>Purchase</td>
+                                <td>Order #18 appeared in GTM Preview, DebugView and GA4 Exploration.</td>
+                                <td>Controlled purchase tracking was demonstrated.</td>
+                            </tr>
+                            <tr>
+                                <td>Item price</td>
+                                <td>GA4 DebugView displayed an item price of 10000000000 in one inspection, while the data layer and outgoing request showed 10000.</td>
+                                <td>Discrepancy remains unresolved.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="case-note">
+                    <strong>Price discrepancy:</strong>
+                    The product price was configured as ₦10,000. The
+                    data layer and outgoing GA4 request showed 10000,
+                    while the DebugView item details displayed
+                    10000000000 during the observed test. The cause
+                    has not been established, so the discrepancy is
+                    documented rather than attributed to a specific component.
+                </div>
+
+                <h3>Why this matters</h3>
+
+                <p>
+                    Successful tag execution alone does not guarantee
+                    reliable ecommerce reporting. Product identifiers,
+                    item arrays, currency, values and transaction
+                    information must also be checked for consistency.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- 08 LIMITATIONS -->
+
+        <section class="case-section" id="limitations">
+            <div class="section-container">
+
+                <span class="section-number">08 / LIMITATIONS AND FURTHER QA</span>
+
+                <p class="section-eyebrow">Scope and outstanding work</p>
+
+                <h2>
+                    Document what has been tested and what remains unresolved.
+                </h2>
+
+                <p>
+                    The lab demonstrates selected ecommerce measurement
+                    workflows in a controlled local environment. It does
+                    not establish production readiness or guarantee that
+                    every possible customer journey has been validated.
+                </p>
+
+                <h3>Current limitations</h3>
+
+                <ul>
+                    <li>
+                        The website is a local WooCommerce lab rather
+                        than a publicly operating ecommerce store.
+                    </li>
+                    <li>
+                        The GTM container remains unpublished.
+                    </li>
+                    <li>
+                        The purchase test used a controlled Cash on
+                        Delivery order, not a real customer transaction.
+                    </li>
+                    <li>
+                        The wishlist removal event did not successfully
+                        transmit the standard ecommerce items array
+                        during the documented test.
+                    </li>
+                    <li>
+                        The GA4 DebugView item-price discrepancy remains
+                        unresolved.
+                    </li>
+                    <li>
+                        Order #17 was not observed in the purchase
+                        exploration; the reason remains unconfirmed.
+                    </li>
+                    <li>
+                        A complete event-by-event network request and
+                        parameter audit was deferred.
+                    </li>
+                </ul>
+
+                <h3>Further QA priorities</h3>
+
+                <ol>
+                    <li>Investigate the wishlist-removal items array.</li>
+                    <li>Reconcile item price across the data layer, request and GA4 interfaces.</li>
+                    <li>Investigate the missing order #17 reporting evidence.</li>
+                    <li>Complete event-by-event request and parameter validation.</li>
+                    <li>Review consent, privacy and production configuration requirements.</li>
+                    <li>Remove temporary test payment and shipping configurations before any production use.</li>
+                </ol>
+
+                <div class="case-note">
+                    <strong>Scope boundary:</strong>
+                    The implementation is an independent proof of concept.
+                    It should not be interpreted as a production deployment,
+                    a client engagement or a completed production-readiness audit.
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 09 SKILLS -->
+
+        <section class="case-section" id="skills">
+            <div class="section-container">
+
+                <span class="section-number">09 / SKILLS DEMONSTRATED</span>
+
+                <p class="section-eyebrow">Technical application</p>
+
+                <h2>
+                    Practical ecommerce analytics and implementation skills.
+                </h2>
+
+                <div class="case-grid">
+
+                    <article class="case-card">
+                        <h3>GA4</h3>
+                        <ul>
+                            <li>Ecommerce event configuration</li>
+                            <li>Event parameter inspection</li>
+                            <li>DebugView validation</li>
+                            <li>Purchase reporting investigation</li>
+                        </ul>
+                    </article>
+
+                    <article class="case-card">
+                        <h3>Google Tag Manager</h3>
+                        <ul>
+                            <li>Data layer inspection</li>
+                            <li>Custom event triggers</li>
+                            <li>GA4 event tags</li>
+                            <li>Preview-mode debugging</li>
+                        </ul>
+                    </article>
+
+                    <article class="case-card">
+                        <h3>WooCommerce</h3>
+                        <ul>
+                            <li>Product and cart workflows</li>
+                            <li>Checkout and order testing</li>
+                            <li>Plugin integration</li>
+                            <li>Wishlist interaction measurement</li>
+                        </ul>
+                    </article>
+
+                </div>
+
+                <p>
+                    The project also involved HTML, CSS and JavaScript
+                    for custom browser-side event detection, along with
+                    structured technical documentation and troubleshooting.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- 10 DOCUMENTATION -->
+
+        <section class="case-section" id="documentation">
+            <div class="section-container">
+
+                <span class="section-number">10 / TECHNICAL DOCUMENTATION</span>
+
+                <p class="section-eyebrow">Implementation records</p>
+
+                <h2>
+                    Keep the implementation reproducible and auditable.
+                </h2>
+
+                <p>
+                    The project documentation records the configuration,
+                    event mapping, testing workflow, technical observations
+                    and outstanding QA items associated with the lab.
+                </p>
+
+                <h3>Documentation areas</h3>
+
+                <div class="case-grid">
+
+                    <article class="case-card">
+                        <h3>Environment</h3>
+                        <p>
+                            Platform versions, plugin configuration,
+                            identifiers and measurement environment.
+                        </p>
+                    </article>
+
+                    <article class="case-card">
+                        <h3>Event implementation</h3>
+                        <p>
+                            Standard ecommerce event mapping, custom
+                            wishlist listeners and GA4 tag configuration.
+                        </p>
+                    </article>
+
+                    <article class="case-card">
+                        <h3>Testing and findings</h3>
+                        <p>
+                            Validation evidence, observed discrepancies,
+                            limitations and further QA priorities.
+                        </p>
+                    </article>
+
+                </div>
+
+                <p>
+                    Supporting implementation records and project
+                    documentation are maintained alongside the case-study
+                    source files in the portfolio repository.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- 11 PROJECT OUTCOME -->
+
+        <section class="case-section" id="outcome">
+            <div class="section-container">
+
+                <span class="section-number">11 / PROJECT OUTCOME</span>
+
+                <p class="section-eyebrow">What the lab demonstrates</p>
+
+                <h2>
+                    Build measurement that can be tested, understood and improved.
+                </h2>
+
+                <p>
+                    The WooCommerce lab demonstrates an end-to-end
+                    approach to ecommerce measurement: configuring
+                    event generation, connecting interactions to
+                    Google Tag Manager, validating GA4 events and
+                    investigating the quality of the resulting data.
+                </p>
+
+                <p>
+                    It also demonstrates why measurement quality
+                    requires more than confirming that tags fire.
+                    Product data, event parameters, transaction
+                    identifiers and reporting behaviour all need
+                    to be evaluated.
+                </p>
+
+                <div class="case-note">
+                    <strong>Key takeaway:</strong>
+                    Reliable ecommerce analytics depends on the
+                    quality and consistency of the information
+                    travelling through the entire measurement
+                    workflow—not simply the successful execution
+                    of an analytics tag.
+                </div>
+
+                <div class="case-cta">
+                    <a href="index.html#projects">
+                        Explore More Case Studies
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+        <p>
+            © 2026 AdeCole Digital. All rights reserved.
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
